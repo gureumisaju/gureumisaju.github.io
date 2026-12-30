@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gureumisaju.app",
+      "sha256_cert_fingerprints": [
+        "C2:A8:AF:C1:95:3A:94:03:DA:DB:B5:5F:4F:FA:44:D2:AC:22:FC:2C:CF:95:25:FC:54:8F:15:63:CA:99:CE:A3"
+      ]
+    }
+  }
+]
