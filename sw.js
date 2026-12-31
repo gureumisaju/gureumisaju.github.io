@@ -25,7 +25,9 @@ self.addEventListener("fetch", e => {
     try {
       const r = await fetch(e.request, { cache: page ? "no-store" : "no-cache" });
       // 카카오 로그인에서 돌아온 주소(?code=)는 저장하지 않음
-      if (r.ok && !r.redirected && !url.search && (!page || url.pathname === "/")) e.waitUntil(cache.put(key, r.clone()));
+      // 그림 주소의 ?v=버전이 이 저장소의 버전과 다르면 저장하지 않아서 옛 파일과 새 파일이 섞이지 않음
+      const mine = page ? !url.search && url.pathname === "/" : !url.search || url.search === "?v=" + VERSION;
+      if (r.ok && !r.redirected && mine) e.waitUntil(cache.put(key, r.clone()));
       return r;
     } catch (err) {
       return (await cache.match(key)) || (page && await caches.match("/")) || Response.error();

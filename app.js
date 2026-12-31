@@ -58,7 +58,7 @@
     if (e.target === dlg || e.target.closest("[data-close-app]")) return dlg.close();
     const c = e.target.closest("[data-copy]");
     if (!c) return;
-    const url = location.origin + "/";
+    const url = typeof pubURL === "function" ? pubURL() : location.origin + "/";
     try { await navigator.clipboard.writeText(url); c.textContent = "복사했어요"; }
     catch (err) { c.textContent = url; }
   });

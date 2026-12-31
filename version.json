@@ -1,11 +1,11 @@
 {
-"version": "3.1.0",
+"version": "3.1.1",
 "files": {
 "/app-icon-180.png": "ff746d788b2466e8a31adafd70611e86d8d94246",
 "/app-icon-192.png": "4f8c0ce1d8550eab023ac8fd52f2fb1f5e5a199a",
 "/app-icon-512.png": "3edc67dc204fd108068293b19028a236044c54ab",
 "/app-icon-maskable-512.png": "bb7eeea6d5ceb076998207f446b11c9cb19d5be1",
-"/app.js": "0e1b49e08779ac4ef20018032db5625df0093029",
+"/app.js": "9fe78aee7b055b01625515aadbdd9397db81adef",
 "/delete-account.html": "fc957faf18c08cbefac3400d9d32972ec4eecdd2",
 "/gureumi.png": "64328cc42209d37b94f1da3e9120c03a0e6c29fb",
 "/img/backpack.webp": "fa39e2b1223c2a0cf86735bb2754078f899076e7",
