@@ -30,7 +30,7 @@
    운영 설정 — 여기만 바꾸면 됩니다
    ============================================================ */
 /* ▼ 버전은 여기 한 곳에서만 관리해요. 사이트를 올릴 때마다 숫자를 올리면 손님 화면이 자동으로 바뀝니다 */
-const APP_VERSION = "3.2.1";
+const APP_VERSION = "3.2.2";
 const CONFIG = {
   IS_FREE_BETA: true,            // false로 바꾸면 즉시 유료 결제 화면으로 전환
   BETA_END_DATE: "2027-01-31",   // 무료 이벤트 마지막 날 (배너 D-day 기준, 한국시간)
@@ -798,6 +798,18 @@ main>:not(.read){animation:pg3 var(--d-page) var(--ez)}@keyframes pg3{from{opaci
 .fan button:active{--y:12px}@media (hover:hover){.fan button:hover{--y:12px}}.fan button:focus-visible{z-index:8;--y:12px;outline:3px solid #FFE5AA;outline-offset:3px}
 .fan.go button{pointer-events:none;opacity:.4}.fan.go button.on{z-index:9;opacity:1;transform:translateX(calc(var(--k)*var(--cs)*.3)) translateY(-10px) rotate(0) scale(1.28)}
 @media (min-width:700px){:root{--W:480px}.scn:is(.sc-home,.sc-today,.sc-duo,.sc-dream){--ed:linear-gradient(90deg,rgba(var(--sd),.5),transparent 9% 91%,rgba(var(--sd),.5))}.scn:is(.sc-home,.sc-today,.sc-duo,.sc-dream)::after{background:var(--ed),linear-gradient(var(--st),rgba(var(--sd),0) 84px),var(--sh,linear-gradient(transparent,transparent))!important}}
+/* ---------- 3.2.2 홈: 큰 아이콘, 또렷한 글자, 부드러운 흰 카드 ---------- */
+.menu8{gap:8px 7px!important}.menu8 button{gap:5px;padding:10px 1px 11px;border-radius:24px;background:#fff!important;box-shadow:0 1px 2px rgba(122,84,60,.05),0 8px 18px -10px rgba(122,84,60,.28)!important;font-size:14px;font-weight:700;letter-spacing:-.045em;color:#2B2140}.menu8 .i3{width:clamp(46px,13.6vw,58px)!important;height:clamp(46px,13.6vw,58px)!important}
+.tri button{box-shadow:0 1px 2px rgba(122,84,60,.05),0 10px 20px -11px rgba(122,84,60,.32)!important}.tri .i3{width:60px!important;height:60px!important}.tri b{font-size:16px;color:#2B2140}
+.card.rowb.cont{min-height:78px;padding:12px 16px 12px 14px;border-radius:26px;box-shadow:0 1px 2px rgba(122,84,60,.05),0 8px 18px -10px rgba(122,84,60,.28)}.cont .ti{width:52px!important;height:52px!important}.cont b{font-size:19px!important;letter-spacing:-.04em;color:#2B2140!important}.cont small{font-size:14px}.cont>i{background:none!important;color:#2B2140!important;box-shadow:none!important}.cont>i svg{width:26px!important;height:26px!important;stroke:#2B2140!important;stroke-width:2.6!important}
+.sc-home.dash .hin{padding-bottom:62px!important}.sc-home.dash .art9.r{bottom:34px}
+.tabs{background:#fff;border-radius:28px;padding:5px 5px 6px;box-shadow:0 0 0 1px rgba(122,84,60,.05),0 8px 22px -9px rgba(122,84,60,.34)}.dock .tabs button{gap:2px;min-height:60px;border-radius:23px;font-size:12px;font-weight:700;color:#5B5168}.tabs img{width:35px;height:35px;filter:none}.dock .tabs button[aria-current=page]{background:#FFE9DA;box-shadow:0 2px 0 rgba(122,84,60,.12)}.tabs [aria-current=page] img{transform:none}
+@media (max-width:345px){.dock .tabs button{font-size:11.5px}.menu8 button{font-size:12.5px}.menu8 .i3{width:42px!important;height:42px!important}}
+/* 폭이 넓게 잡히는 휴대폰(화면 확대가 작은 갤럭시 등): 같은 비율로 더 크게 */
+@media (min-width:480px) and (max-width:699px){.menu8{gap:10px!important}.menu8 button{gap:5px;padding:9px 2px 11px;border-radius:28px;font-size:16.5px}.menu8 .i3{width:66px!important;height:66px!important}.tri .i3{width:72px!important;height:72px!important}.tri b{font-size:18px}.tri small{font-size:14px}
+.card.rowb.cont{min-height:84px;border-radius:28px;padding-inline:18px 20px}.cont .ti{width:58px!important;height:58px!important}.cont b{font-size:21px!important}.cont small{font-size:15px}
+.dock .tabs{max-width:none;border-radius:32px}.dock .tabs button{font-size:14px;min-height:66px;border-radius:26px}.tabs img{width:41px;height:41px}
+.an9{--pz:220px}.an9 b{font-size:23px!important}.an9 small,.an9 em{font-size:14.5px!important}.hero9 h1,.ht{font-size:33px!important}.htx{font-size:17px}.sc-home.dash .hin{padding-bottom:46px!important}.sc-home.dash .art9.r{width:206px;height:206px!important;bottom:32px}}
 
 /* ---------- 넓은 화면: 가운데 480px, 바깥은 밤하늘 ---------- */
 @media (min-width:700px){html{background:linear-gradient(90deg,transparent,#06113B calc(50% - 250px) calc(50% + 250px),transparent) fixed,linear-gradient(#0B1538,#1B2150 60%,#2C2A5E) fixed!important}body{max-width:480px!important;margin:0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 90px rgba(10,8,34,.7)!important}.dock,.app .dock{left:calc(50% - 240px);width:480px}.dash .art9.r{width:200px;height:200px!important}.art9{height:310px!important}.cp9{width:290px!important}.p60 .chr{width:156px!important}.vs3 .chr{width:138px}.hero9 h1,.ht{font-size:30px!important}.an9{margin-top:26px}#shareDlg{max-width:480px}}
@@ -10745,7 +10757,7 @@ const DREAMS={
 const LI={};   // 3.2.0: 선 그림 대신 직접 만든 입체 아이콘(/img/i3d)을 씀
 const im=(n,c="",alt="")=>LI[n]?`<svg class="i3 li ${c}" viewBox="0 0 24 24" ${alt?`role="img" aria-label="${alt}"`:'aria-hidden="true"'}><path d="${LI[n]}"/></svg>`:im3(n,c,alt);
 /* 예전 이름을 새 그림에 이어 줌 */
-const ALI={horsecar:"backpack",lion:"crown",link:"wheel",trumpet:"bell",zod:"tiger",face:"d_me",d_home:"home",d_book:"scroll",d_sun:"sun",d_hearts:"hearts"},icn=n=>n==="gureumi"?"/img/gureumi.webp":`/img/i3d/${ALI[n]||n}.webp`;
+const ALI={horsecar:"backpack",lion:"crown",link:"wheel",trumpet:"bell",zod:"tigerf",face:"d_me",d_home:"home",d_book:"scroll",d_sun:"sun",d_hearts:"hearts"},icn=n=>n==="gureumi"?"/img/gureumi.webp":`/img/i3d/${ALI[n]||n}.webp`;
 const im3=(n,c="",alt="")=>`<img src="${icn(n)}" alt="${alt}" class="i3 ${c}" width="144" height="144" decoding="async" draggable="false">`;
 /* 화면마다 다른 하늘: 노을(홈), 밤(리포트), 새벽(오늘), 장미(궁합), 라벤더(톡), 달빛(내 정보) */
 const SCT={dusk:"#1E1F42",night:"#141832",dawn:"#2E2D5C",rose:"#241B41",lav:"#3D3768",moon:"#151D3C",home:"#06113B",today:"#081B59",duo:"#180F36",dream:"#01162F",stage:"#040126"};
@@ -10773,7 +10785,7 @@ function home(f){
   app.innerHTML=page(hero(skyNow(),`${f?`<p class="hsub">${esc(f.n)}님은</p><h1>${d.nick}</h1><p class="hsub">${d.kw.join(", ")}</p>`:`<h1>2027년, 나한테는<br>어떤 해일까?</h1><p class="hsub">타고난 건 사주, 풀어 가는 건 나</p>`}<div class="art9">${gureumi("","구름 캐릭터 구르미")}</div>`,"open"),
     `<button class="btn btn-gold up" data-go="form">${f?"나도 내 사주 보기":"내 사주 보기"}${STARB}</button>
     ${anBan(null)}
-    <div class="tri"><button type="button" data-tabgo="match">${im("hearts")}<b>깊은 궁합</b><small>두 사람의 온도</small></button><button type="button" data-go="card">${im("cards")}<b>카드 뽑기</b><small>오늘의 한마디</small></button><button type="button" data-go="dream">${im("moon")}<b>꿈풀이</b><small>어젯밤 그 꿈</small></button></div><p class="lg9">본 서비스의 사주 풀이는 전통 명리학을 바탕으로 한 참고·오락용 콘텐츠입니다.</p>`)+`<div class="more9">${frBan(null)}<section class="zsec"><h2>정미년 띠별 운세</h2>${YD9}${zoBtns(-1)}</section><button type="button" class="btn btn-line" data-go="dex">60가지 캐릭터 도감 보기</button></div>`;
+    <div class="tri"><button type="button" data-tabgo="match">${im("orbit")}<b>깊은 궁합</b><small>두 사람의 온도</small></button><button type="button" data-go="card">${im("cards")}<b>카드 뽑기</b><small>오늘의 한마디</small></button><button type="button" data-go="dream">${im("moon")}<b>꿈풀이</b><small>어젯밤 그 꿈</small></button></div><p class="lg9">본 서비스의 사주 풀이는 전통 명리학을 바탕으로 한 참고·오락용 콘텐츠입니다.</p>`)+`<div class="more9">${frBan(null)}<section class="zsec"><h2>정미년 띠별 운세</h2>${YD9}${zoBtns(-1)}</section><button type="button" class="btn btn-line" data-go="dex">60가지 캐릭터 도감 보기</button></div>`;
 }
 const STARB=`<svg class="stb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.300 6.200 6.200 2.300-6.200 2.300L12 19.500l-2.300-6.200L3.500 11l6.200-2.300z" fill="currentColor"/></svg>`;
 const LITEM={"화분":"tree","나무 펜":"pencil","책":"books","밝은 조명":"bulb","향초":"candle","빨간 소품":"heart","도자기 컵":"potion","지갑":"coin","노란 메모지":"memo","시계":"clock","금속 액세서리":"ring","흰 셔츠":"shirt","물병":"drop","이어폰":"phones","남색 옷":"shirtn"};
@@ -10791,7 +10803,7 @@ function zodiacView(i){
 }
 
 /* ---------- 홈 (사주를 넣은 뒤) ---------- */
-const MENU=[["scroll","사주 리포트",'data-tabgo="report"'],["hearts","깊은 궁합",'data-tabgo="match"'],["clover","운 풀어 가기",'data-ch="turn"'],["calendar","운세 달력",'data-go="cal"'],["cards","구르미 카드",'data-go="card"'],["moon","꿈풀이",'data-go="dream"'],["zod","12띠 운세",'data-go="zodiac"'],["daystar","길일 찾기",'data-go="pick"']];
+const MENU=[["book","사주 리포트",'data-tabgo="report"'],["orbit","깊은 궁합",'data-tabgo="match"'],["pouch","운 풀어 가기",'data-ch="turn"'],["calendar","운세 달력",'data-go="cal"'],["cards","구르미 카드",'data-go="card"'],["moon","꿈풀이",'data-go="dream"'],["zod","12띠 운세",'data-go="zodiac"'],["finder","길일 찾기",'data-go="pick"']];
 function dash(){
   const me=getMe();if(loadPerson(me))return home();
   const [y,m,d]=ymdKR(),x=dayOf(R.sj,R.an,y,m,d),D=DAY[x.sg],[t,s]=x.v>=50?D.up:D.dn,nx=CHAPTERS.find(c=>!isRead(c.id)),done=CHAPTERS.filter(c=>isRead(c.id)).length;
@@ -13189,10 +13201,10 @@ turn:({S,Q,L,K})=>[["30일을 넷으로 나누면",UL([["1주: 준비물을 눈�
    글과 계산은 그대로 두고, 이미 나온 결과를 보기 좋게 묶기만 함
    ============================================================ */
 /* 주제별 아이콘 */
-Object.assign(CIMG,{chart:"scroll",elem:"orb5",self:"crystal",study:"books",mind:"mask",fit:"cap",job:"brief",biz:"shop",earn:"chartbars",money:"coin",deal:"memo",love:"letter",again:"bolt",wed:"ring",people:"hand",ally:"angel",body:"heal",move:"backpack",luck:"wheel",year:"sunrise",months:"calendar",turn:"flag",five:"mountain",mail:"pencil",qna:"bulb",manual:"key",hours:"clock",ask:"talk",fork:"compass",tale:"palette",d30:"daystar"});
+Object.assign(CIMG,{chart:"book",elem:"orb5",self:"crystal",study:"books",mind:"mask",fit:"cap",job:"brief",biz:"shop",earn:"chartbars",money:"coin",deal:"memo",love:"letter",again:"bolt",wed:"ring",people:"hand",ally:"angel",body:"heal",move:"backpack",luck:"wheel",year:"sunrise",months:"calendar",turn:"pouch",five:"mountain",mail:"pencil",qna:"bulb",manual:"key",hours:"clock",ask:"talk",fork:"compass",tale:"palette",d30:"daystar"});
 {const m={chr:"tiger",pic:"palette",who:"mask",pull:"hearts",fill:"gift",show:"rose",trans:"talk",like:"scroll",stage:"hourglass",why:"bolt",talk:"hand",wed:"ring",cold:"candle",knot:"wheel",life:"home",cash:"coin",out:"brief",play:"plane",y27:"calendar",five:"mountain",vow:"flag",qa:"bulb",cards:"cards",plays:"film",role:"scale",sync:"stars"};MCH.forEach(q=>{if(m[q.id])q.ic=m[q.id]})}
 /* 탭 이름마다 아이콘 */
-const TABI={"우리":"hearts","마음":"key","갈등":"bolt","생활":"home","앞날":"sunrise","같이":"cards","한마디":"sun","분야별":"star","시간대":"clock","행운":"clover","오늘":"sun","연애":"heart","일과 돈":"coin","동물":"tiger","사람":"hand","자연":"tree","물건":"gift","상황":"film","나":"crystal","일·돈":"coin","사랑·사람":"hearts","생활·시기":"calendar","더 보기":"gift","좋은 날 찾기":"daystar","정해 둔 날 보기":"calendar","추천하는 날":"daystar","피하면 좋은 날":"muscle","찜":"heart",
+const TABI={"우리":"hearts","마음":"key","갈등":"bolt","생활":"home","앞날":"sunrise","같이":"cards","한마디":"sun","분야별":"star","시간대":"clock","행운":"clover","오늘":"sun","연애":"heart","일과 돈":"coin","동물":"tiger","사람":"hand","자연":"tree","물건":"gift","상황":"film","나":"crystal","일·돈":"coin","사랑·사람":"hearts","생활·시기":"calendar","더 보기":"gift","좋은 날 찾기":"finder","정해 둔 날 보기":"calendar","추천하는 날":"daystar","피하면 좋은 날":"muscle","찜":"heart",
  "계약":"memo","이사":"home","시험":"cap","데이트":"rose","개업":"shop","결혼":"ring","상견례":"hand","여행":"backpack","새 차":"key","전체":"orb5","목 푸른":"tree","화 붉은":"fire","토 황금":"mountain","금 하얀":"gem","수 검은":"drop","모든 동물":"tiger"};
 /* 글 제목에 맞는 아이콘. 앞의 것부터 봄 */
 const TI=[[/다툼|갈등|부딪|싸움|화났|고장|어긋날|걸린 끈/,"bolt"],[/결혼|동거|장기 관계/,"ring"],[/편지|봄에서|답장 쓰기/,"pencil"],[/속마음|비밀|못 한 말|숨은/,"key"],[/수입|지출|저축|소비|돈|값을|생활비|보상|연봉|재물/,"coin"],[/사업|창업|부업|홍보|손님|동업|운영/,"shop"],[/사랑|애정|끌리|설레|연애|스킨십|고백|재회|인연|첫 만남/,"heart"],[/대화|문장|말하|말 |말$|말이|말은|설명서|자기소개|답장|연락|질문|묻|통해요|이야기 꺼/,"talk"],[/업무|직장|회사|상사|이직|직업|적성|일터|일할|일하|일에서|첫 석 달과/,"brief"],[/공부|배우|배울|학습|시험|기억|집중|재능|슬럼프|피드백/,"books"],[/회복|쉬|피곤|몸|에너지|충전|습관|잠들|퇴근|무거운 날|보살/,"heal"],[/가족|집과|집안|동네|머무르|돌봄/,"home"],[/귀인|도움|도와|도와주는/,"angel"],[/친구|사람|관계|모임|협업|함께|역할|서로|둘/,"hand"],[/이사|이동|떠나|새 자리|여행|변화/,"backpack"],[/아침|낮|저녁|밤과|하루|시간마다/,"clock"],[/대운|10년|년 [가-힣]{3}년|5년|나이 든/,"wheel"],[/^\d+월|달마다|달과|계절|여름|가을|겨울|날짜|때$|때는|시기|상반기/,"calendar"],[/오행|기운|균형/,"orb5"],[/글자|원국|사주표|이 표/,"scroll"],[/선택|갈림길|기준|고르|결정/,"compass"],[/계획|실천|한 가지|약속|목표|우선순위|30일|순서|단계|해 볼|규칙/,"flag"],[/강점|무기|힘이 되는|힘으로|도구|제품/,"crown"],[/주의|조심|약점|피해|하지 않|하지 말|걸려|오해|신호|후회|구멍|실수|점검|지키|선$|확인/,"muscle"],[/감정|마음|느낌|느끼/,"mask"],[/행운|기회|좋은 달/,"clover"],[/조언|방법|법$|이렇게|풀|채우|궁금/,"bulb"],[/성격|한마디|나$|나는|한눈/,"crystal"]];
