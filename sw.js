@@ -2,7 +2,8 @@
    버전은 여기에 적지 않음. app.js가 붙여 주는 주소(/sw.js?v=버전)에서 읽고, 버전이 바뀌면 옛 저장소를 지움 */
 const VERSION = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "gureumi-app-" + VERSION;
-const FILES = ["/", "/app.js", "/manifest.webmanifest", "/gureumi.png", "/lib/gserif7.woff2", "/lib/gserif6.woff2", "/lib/gsans.woff2", "/img/gureumi.webp", "/lib/hanja.woff2", "/app-icon-192.png"];
+const FILES = ["/", "/app.js", "/manifest.webmanifest", "/gureumi.png", "/lib/gserif7.woff2", "/lib/gserif6.woff2", "/lib/gsans.woff2", "/img/gureumi.webp", "/lib/hanja.woff2", "/app-icon-192.png",
+  "/img/i3d/home.webp", "/img/i3d/scroll.webp", "/img/i3d/sun.webp", "/img/i3d/hearts.webp", "/img/i3d/d_talk.webp", "/img/i3d/d_me.webp", "/img/sky/sky.webp", "/img/sky/constel.webp", "/img/sky/cl_dusk.webp", "/img/sky/cl_night.webp"];
 
 self.addEventListener("install", e => {
   // 파일 하나가 없어도 설치가 실패하지 않게 따로따로, 서버에서 새로 받아 저장

@@ -30,7 +30,7 @@
    운영 설정 — 여기만 바꾸면 됩니다
    ============================================================ */
 /* ▼ 버전은 여기 한 곳에서만 관리해요. 사이트를 올릴 때마다 숫자를 올리면 손님 화면이 자동으로 바뀝니다 */
-const APP_VERSION = "3.1.1";
+const APP_VERSION = "3.2.0";
 const CONFIG = {
   IS_FREE_BETA: true,            // false로 바꾸면 즉시 유료 결제 화면으로 전환
   BETA_END_DATE: "2027-01-31",   // 무료 이벤트 마지막 날 (배너 D-day 기준, 한국시간)
@@ -600,6 +600,159 @@ html.lock4,html.lock4 body{overflow:hidden;overscroll-behavior:none}
 .read{line-height:1.75;padding-inline:20px}.read p{word-break:keep-all;overflow-wrap:break-word}.read .bd4>p+p{margin-top:14px}.read .bd4>*+.abox,.read .bd4>*+ul,.read .bd4>*+dl{margin-top:16px}.read section>h2{font-size:1.3em;line-height:1.4;color:#141A28;margin-bottom:6px}.k4{font-weight:700;color:#141A28;background:linear-gradient(transparent 62%,#FCE3C8 62%)}
 .read .toc{position:sticky;top:var(--hd,56px);z-index:20;margin-inline:-20px;padding:8px 20px;background:#F8F6F2;box-shadow:0 8px 10px -10px rgba(40,36,28,.35)}.read .toc button{color:#3A4150}.read .toc button[aria-current=true]{background:#20283A!important;color:#fff!important;border-color:#20283A;font-weight:700}.read>section[id]{scroll-margin-top:4px}
 @media (prefers-reduced-motion:reduce){.frb .chr,.wait4 i,#shareDlg,#shareDlg::backdrop,#sPrev img{animation:none}#shareDlg,.b4{transition:none}.fd4 i{transition:none}}
+
+/* ============================================================
+   3.2.0 공통 디자인: 색, 글꼴, 간격, 그림자를 여기 한곳에서 관리
+   ============================================================ */
+:root{
+--c-night:#171B32;--c-navy:#242942;--c-purple:#65568D;--c-lav:#A684B5;--c-coral:#C5432C;--c-coral2:#F58C76;--c-gold:#E9BC69;--c-gold2:#FFE5AA;
+--b-cream:#FFF9F1;--b-ivory:#FFFCF8;--b-lav:#F3EFF9;--b-white:#FFFFFF;--t-main:#20243A;--t-body:#34384B;--t-sub:#626779;
+--e-wood:#7DBE9C;--e-fire:#F2866B;--e-earth:#E6B04C;--e-metal:#B4BCCF;--e-water:#4A74B8;
+--r-hero:26px;--r-card:22px;--r-btn:17px;--r-chip:13px;--s-side:20px;--s-card:22px;--s-gap:16px;--s-sec:28px;
+--sh-1:inset 0 1px 0 #fff,0 1px 2px rgba(74,56,92,.05),0 10px 24px -14px rgba(74,56,92,.22);--sh-2:inset 0 1px 0 #fff,0 2px 4px rgba(74,56,92,.06),0 18px 36px -18px rgba(74,56,92,.34);--sh-btn:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(90,20,8,.18),0 10px 18px -9px rgba(150,45,25,.6);--sh-tab:inset 0 1.5px 0 #fff,inset 0 -2.5px 0 rgba(120,96,150,.1),0 5px 10px -5px rgba(74,56,92,.3);
+--d-tap:.12s;--d-tab:.19s;--d-page:.22s;--ez:cubic-bezier(.2,.8,.3,1);
+--emo:"Gureumi Serif","Hanja Saju","Gureumi Sans","Apple SD Gothic Neo","Noto Sans KR",serif;
+--navy:var(--t-main);--red:var(--c-coral);--pt:var(--c-coral);--gold:var(--c-coral);--mute:var(--t-sub);--mut:var(--t-sub);--ink2:var(--t-body);--cream:var(--b-cream);--line:rgba(74,56,92,.12);--cu:var(--sh-1)}
+body{background:var(--b-cream);color:var(--t-main);letter-spacing:-.015em}
+h1,h2,h3{text-wrap:balance}p,dd,li{text-wrap:pretty}
+.hero9 h1,.ht,.ch9 h1,.cres h1,.front b{font-family:var(--emo)!important;font-weight:700;letter-spacing:-.03em}
+.hj,.cd9 span{font-family:"Hanja Saju","Gureumi Serif",serif}
+
+/* ---------- 하늘: 색, 성운과 별, 별자리, 구름, 오행 빛 ---------- */
+.scn{--g:linear-gradient(#141832,#1F2450 42%,#3E3B78 72%,#6B5C99);--cl:url(/img/sky/cl_night.webp);--st:#141832;position:relative;overflow:hidden;isolation:isolate;background:var(--g)!important;color:#fff}
+.scn::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/sky/sky.webp) 50% 0/max(100%,520px) auto no-repeat;pointer-events:none}
+.scn::after{content:""!important;position:absolute!important;left:0;right:0;bottom:-1px!important;height:112px!important;z-index:-1;background:var(--cl) 50% 100%/max(100%,460px) 100% no-repeat!important;pointer-events:none}
+.sc-dusk{--st:#1E1F42;--g:linear-gradient(#1E1F42,#3A3163 38%,#86588F 68%,#E9907F 92%);--cl:url(/img/sky/cl_dusk.webp)}
+.sc-night::before{background:url(/img/sky/constel.webp) 50% 0/max(100%,520px) auto no-repeat,url(/img/sky/sky.webp) 50% 0/max(100%,520px) auto no-repeat}
+.sc-dawn{--st:#2E2D5C;--g:radial-gradient(60% 46% at 74% 88%,rgba(255,226,160,.95),rgba(255,190,140,.5) 45%,transparent 75%),linear-gradient(#2E2D5C,#5E4C86 45%,#C5798A 74%,#F6B48C);--cl:url(/img/sky/cl_dawn.webp)}
+.sc-rose{--st:#241B41;--g:linear-gradient(#241B41,#4D3270 42%,#8D5490 70%,#D18AAB);--cl:url(/img/sky/cl_rose.webp)}
+.sc-lav{--st:#3D3768;--g:linear-gradient(#3D3768,#6A5C9C 60%,#A595D0);--cl:url(/img/sky/cl_lav.webp)}
+.sc-moon{--st:#151D3C;--g:radial-gradient(circle at calc(100% - 24px) 20px,#FFFBEA 0 9px,#FFEDBF 16px,rgba(255,236,190,.4) 17px,rgba(255,236,190,.12) 44px,transparent 90px),linear-gradient(#151D3C,#22305F 48%,#48609E);--cl:url(/img/sky/cl_moon.webp)}
+.sc-dawn::before{opacity:.6}.sc-lav::before{opacity:.55}
+body[data-sky]:not([data-sky=""]) header{background:var(--hdc,#141832)!important}[data-sky=dusk]{--hdc:#1E1F42}[data-sky=dawn]{--hdc:#2E2D5C}[data-sky=rose]{--hdc:#241B41}[data-sky=lav]{--hdc:#3D3768}[data-sky=moon]{--hdc:#151D3C}
+#banner,body[data-sky]:not([data-sky=""]) #banner{background:rgba(255,255,255,.07);color:rgba(255,255,255,.86);font-size:13px;font-weight:500}body[data-sky=""] #banner,body:not([data-sky]) #banner{color:var(--t-sub);background:#F6EFE4}
+.hero9 .hin{padding-bottom:104px!important}.hero9.open .hin::before,.hero9.dash .hin::before{display:none}.hsub{opacity:.92!important;color:#fff}.htx{opacity:.95!important}
+.hero9 h1,.ht{font-size:clamp(25px,7.2vw,30px)!important;line-height:1.36}
+/* 본문은 구름이 끝나는 자리에서 자연스럽게 이어짐 */
+.b9,.read,.more9{background:transparent;border-radius:0;box-shadow:none;margin-top:0}.b9,.read{padding-top:6px!important}.b9{gap:var(--s-gap);justify-content:flex-start!important}.more9{padding-top:var(--s-sec);gap:var(--s-sec)}
+.full>.open,.full>.dash{flex:none!important}
+
+/* ---------- 카드, 단추 ---------- */
+.card,.qx,.pgrid button,.drs button{background:var(--b-white);border-radius:var(--r-card);box-shadow:var(--sh-1)}.card:not(.lst):not(.rowb){padding:var(--s-card)}.card.rowb{padding:14px 18px}
+.card h2:first-child,.h2{font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-.035em}
+.btn{min-height:52px;border-radius:var(--r-btn);font-size:16px;font-weight:700;transition:transform var(--d-tap),filter var(--d-tap)}.btn:active,.rowb:active,.b4:active{transform:scale(.97)}.btn.sm{min-height:48px;font-size:15px}
+.btn-gold,.b4.kM{background:linear-gradient(#CD4A31,#C5432C 45%,#B53923)!important;color:#fff!important;box-shadow:var(--sh-btn)}.btn-navy{background:linear-gradient(#333A5C,#242942 60%,#1D2138)!important;color:#fff!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.2),0 10px 18px -10px rgba(23,27,50,.7)}
+.btn-line,.b4.kW{background:linear-gradient(#fff,#FFFAF4)!important;color:var(--t-main)!important}.btn-line{box-shadow:var(--sh-tab),inset 0 0 0 1px rgba(74,56,92,.12)!important}
+.btn-gold.up{margin-top:0!important;min-height:56px;font-size:17px;gap:8px}.stb{width:18px;height:18px;color:#FFE5AA}
+.k3{display:block;object-fit:contain;flex:none;width:24px;height:24px;-webkit-user-drag:none}
+.i3{object-fit:contain}.four .ti,.pre .ti,.cont .ti,.full .rowb .ti,.rowb .ti{display:block!important;width:42px!important;height:42px!important}.rh9 .ti{display:block!important}
+.rowb{min-height:64px}.rowb b{font-size:16.5px;font-weight:700;color:var(--t-main)}.rowb small{font-size:13.5px;color:var(--t-sub);font-weight:500;line-height:1.45}.full .four small{white-space:normal}.card.lst{padding:6px 18px}
+.inp{min-height:52px;border-radius:var(--r-btn);background:#fff;box-shadow:inset 0 2px 4px rgba(74,56,92,.08),0 0 0 1px rgba(74,56,92,.16)}
+
+/* ---------- 입체 탭 ---------- */
+.tabs3{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;background:none!important;box-shadow:none!important;border-radius:0!important;margin-inline:-20px!important;padding:6px 20px 12px!important;scroll-padding-inline:20px;overscroll-behavior-x:contain}
+.tabs3::-webkit-scrollbar{display:none}.tabs3.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.tabs3.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}.tabs3.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px calc(100% - 44px),transparent)}
+.tabs3 button,.read .toc.tabs3 button{flex:0 0 auto;display:flex;align-items:center;gap:7px;width:auto;min-width:0;min-height:48px;height:48px;padding:0 16px 0 11px!important;border:0!important;border-radius:17px!important;background:linear-gradient(#FFFFFF,#FFF7EC)!important;box-shadow:var(--sh-tab)!important;color:var(--c-navy)!important;font-size:15px!important;font-weight:600;letter-spacing:-.03em;white-space:nowrap;transition:transform var(--d-tap),background var(--d-tab),color var(--d-tab),box-shadow var(--d-tab);cursor:pointer}
+.tabs3 button:not(:has(img)){padding-inline:16px!important}.tabs3 button:active{transform:scale(.96)}.tabs3 .i3{width:24px!important;height:24px!important;margin:0!important}.tabs3 .k3,.tabs3 .i3{filter:saturate(.92)}
+.tabs3 [aria-selected=true],.tabs3 [aria-pressed=true],.read .toc.tabs3 button[aria-current=true]{background:linear-gradient(#CD4A31,#C5432C 40%,#B53923)!important;color:#fff!important;font-weight:700;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(90,20,8,.2),0 11px 17px -8px rgba(170,55,32,.65)!important;transform:translateY(-2px)}
+.tabs3 [aria-selected=true] .k3,.tabs3 [aria-pressed=true] .k3,.tabs3 [aria-pressed=true] .i3,.tabs3 [aria-current=true] .k3{width:27px;height:27px;margin:-2px;padding:2px;border-radius:9px;background:rgba(255,250,240,.94);filter:none}
+.read .toc.tabs3{position:sticky;top:var(--hd,56px);z-index:20;background:linear-gradient(var(--b-cream) 82%,rgba(255,249,241,0))!important;padding-block:9px 15px!important}
+.gn4.tabs3{padding-bottom:14px!important}.seg{background:#F1E9F3;border-radius:17px;padding:5px;box-shadow:inset 0 2px 4px rgba(74,56,92,.12)}.seg input:checked+span{background:linear-gradient(#333A5C,#242942)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 10px -6px rgba(23,27,50,.6)}
+#shareDlg .gseg{background:#F3EFF9}#shareDlg .gseg [aria-selected=true]{background:var(--c-navy)}
+
+/* ---------- 하단 메뉴: 불투명한 바닥 위에 떠 있는 막대 ---------- */
+.dock,.app .dock{left:0;right:0;bottom:0;width:auto;max-width:none;margin:0;padding:4px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--b-cream);border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:linear-gradient(rgba(255,249,241,0),var(--b-cream));pointer-events:none}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:500px;margin:auto;padding:4px 4px 5px;border-radius:24px;background:linear-gradient(#FFFFFF,#FFF8EF);box-shadow:inset 0 1.5px 0 #fff,0 0 0 1px rgba(120,90,130,.09),0 10px 22px -8px rgba(74,56,92,.34)}
+.dock .tabs button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;min-height:56px;padding:4px 0;border-radius:19px;font-size:11.5px;font-weight:600;line-height:1.25;letter-spacing:-.05em;white-space:nowrap;color:#565B6E;transition:background var(--d-tab),transform var(--d-tap)}.dock .tabs button:active{transform:scale(.95)}
+.tabs img{width:28px;height:28px;object-fit:contain;filter:saturate(.72) opacity(.88);transition:transform var(--d-tab) var(--ez),filter var(--d-tab)}
+.dock .tabs button[aria-current=page]{color:#A9341F;font-weight:800;background:linear-gradient(#FFF0DC,#FFE1CB);box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 rgba(214,120,80,.16)}.tabs [aria-current=page] img{filter:none;transform:translateY(-1px) scale(1.08)}
+body,body.fitv{padding-bottom:max(calc(96px + env(safe-area-inset-bottom,0px)),calc(var(--dk,74px) + 22px))}body.kb,body.introv.kb{padding-bottom:0}body.v-chat{padding-bottom:var(--dk,74px)!important}
+#toast,.app #toast{bottom:calc(var(--dk,74px) + 14px);border-radius:16px;background:var(--c-navy);color:#fff;font-size:14.5px;font-weight:600;box-shadow:0 14px 26px -10px rgba(23,27,50,.6)}
+
+/* ---------- 홈 ---------- */
+.open .hin{padding-top:18px!important}.open h1{font-size:clamp(27px,7.8vw,32px)!important}.art9{position:relative;flex:none!important;height:min(76vw,320px)!important;min-height:0!important;max-height:none;margin:10px 0 -46px}
+.art9::before{content:"";position:absolute;left:50%;top:50%;width:min(92vw,400px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,200,.62),rgba(255,206,170,.24) 42%,transparent 68%);animation:glow3 5s ease-in-out infinite}
+.art9::after{content:"";position:absolute;left:50%;bottom:-3px;width:46%;height:20px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(62,30,70,.42),transparent 70%);animation:shd3 5s ease-in-out infinite}
+.art9 .gcut{height:100%!important;max-height:none!important;bottom:0!important;animation:flo3 5s ease-in-out infinite!important;filter:drop-shadow(0 14px 12px rgba(50,24,70,.26))!important;z-index:1}
+@keyframes flo3{50%{translate:0 -9px}}@keyframes shd3{50%{scale:.86 1;opacity:.7}}@keyframes glow3{50%{opacity:.78}}@keyframes twk3{50%{opacity:.25;scale:.7}}
+.dash .hin{padding-top:14px!important}.dash .art9.r{position:absolute;right:-6px;bottom:76px;width:min(46vw,200px);height:min(46vw,200px)!important;margin:0}.dash .hbtn{padding-right:0;min-height:236px}.dash .htx{max-width:62%}.dash .ht{font-size:clamp(26px,7.4vw,31px)!important}
+.gz{position:relative;display:inline-grid;grid-template-columns:88px auto;align-items:center;gap:12px;width:max-content}.gz svg{width:88px;height:88px;transform:rotate(-90deg);grid-area:1/1}.gz circle{fill:none;stroke-width:8;stroke-linecap:round}.gz .g0{stroke:rgba(255,255,255,.2)}.gz .gn{grid-area:1/1;display:flex;justify-content:center;align-items:baseline;gap:1px;margin:0}.gz .gn b{font:800 27px/1 var(--sans);letter-spacing:-.05em;color:#fff}.gz .gn small{font-size:12.5px;font-weight:700;color:#fff;opacity:.9}.gz em{font-style:normal;font-size:14px;font-weight:700;color:#4A2B12;background:linear-gradient(#FFF1CE,#FFDC98);padding:6px 12px;border-radius:var(--r-chip);box-shadow:inset 0 1px 0 #fff}
+.b9 .gz .g0{stroke:#EFE6EE}.b9 .gz .gn b,.b9 .gz .gn small{color:var(--t-main)}
+.menu8{gap:12px 9px!important}.menu8 button{gap:4px;padding:11px 2px 10px;border-radius:20px;background:linear-gradient(#fff,#FFF9F1)!important;box-shadow:var(--sh-tab)!important;font-size:13px;color:var(--t-main);min-width:0}.menu8 .i3{width:44px!important;height:44px!important}.menu8 span{white-space:nowrap}
+.tri{gap:10px!important}.tri button{display:grid!important;justify-items:center;gap:1px!important;padding:14px 4px 13px;border-radius:var(--r-card)!important;background:linear-gradient(#fff,#FFF6F0)!important;box-shadow:var(--sh-2)!important;color:var(--t-main)}.tri button:nth-child(2){background:linear-gradient(#fff,#F3EFF9)!important}.tri button:nth-child(3){background:linear-gradient(#fff,#FFF6DE)!important}.tri .i3{width:54px!important;height:54px!important;margin-bottom:5px}.tri b{font-size:15px;font-weight:700}.tri small{font-size:12.5px;font-weight:500;color:var(--t-sub)}
+.an9{overflow:visible!important;min-height:132px;margin-top:22px;padding:14px 16px 14px 134px!important;border-radius:var(--r-hero);box-shadow:var(--sh-2);background:radial-gradient(circle at 18% 40%,#FFFDF2,transparent 46%),linear-gradient(118deg,#FFF0C4,#F5CE83 62%,#EDB765)}.an9 .dc{border-radius:inherit}.more9 .an9{margin-top:12px}.an9 .chr{position:absolute!important;left:2px;bottom:4px;width:136px!important;height:136px!important;filter:drop-shadow(0 12px 9px rgba(110,66,10,.3));animation:flo3 5.4s ease-in-out infinite}.an9 b{font:700 20px/1.35 var(--emo)!important;letter-spacing:-.03em;color:#2B1C08;display:block}.an9 small,.an9 em{color:#5F4108!important;font-size:13px!important;font-style:normal;line-height:1.5;display:block}.an9 u{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:12px;background:#2E2442;color:#FFE5AA;font-size:13.5px;font-weight:700;text-decoration:none}
+.zsec h2,.gf9 h2{font-size:20px!important;font-weight:700!important}.zo12{gap:10px!important}.zo12 button{padding:6px 2px 10px!important;border-radius:20px!important;background:radial-gradient(circle at 50% 42%,#F6E9FA 0,#FFFDF9 62%)!important;box-shadow:var(--sh-tab)!important;transition:transform var(--d-tab) var(--ez),box-shadow var(--d-tab)}.zo12 .chr{width:100%!important;max-width:84px;filter:drop-shadow(0 5px 4px rgba(74,56,92,.3))}.zo12 b{font-size:14.5px;font-weight:700}.zo12 button:active{transform:scale(1.05)}.zo12 [aria-pressed=true]{border-color:var(--c-gold)!important;background:radial-gradient(circle at 50% 42%,#FFF3D0,#FFE5AA)!important;transform:scale(1.03)}
+.gf9{border-radius:var(--r-hero)!important;padding:20px 16px 22px!important;background:radial-gradient(26% 30% at 12% 46%,rgba(125,190,156,.5),transparent),radial-gradient(26% 30% at 90% 40%,rgba(242,134,107,.45),transparent),radial-gradient(24% 26% at 22% 66%,rgba(230,176,76,.45),transparent),radial-gradient(24% 26% at 52% 70%,rgba(200,206,222,.7),transparent),radial-gradient(24% 26% at 80% 68%,rgba(108,156,226,.45),transparent),linear-gradient(#F0E9FB,#FFEDE2)!important;box-shadow:var(--sh-1)}
+
+/* ---------- 사주 동물 대표 카드 ---------- */
+.ch9.scn{color:#fff;padding:12px 0 104px!important}.h0{--eg:125,214,170}.h1{--eg:255,140,108}.h2{--eg:255,205,110}.h3{--eg:214,224,250}.h4{--eg:110,160,245}
+.cp9,.fbig,.mc3{position:relative}.cp9::before,.fbig::before,.mc3::before{content:"";position:absolute;left:50%;top:52%;width:142%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(var(--eg,255,205,110),.72),rgba(var(--eg,255,205,110),.24) 40%,transparent 66%);animation:glow3 5s ease-in-out infinite}.cp9 .big,.fbig .av{position:relative}
+.cp9{width:min(64vw,290px)!important}.cp9::after{content:"";position:absolute;left:50%;bottom:-6px;width:58%;height:20px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(10,8,30,.55),transparent 70%)}.cp9 .big{z-index:1}.cp9 .big.on{animation:flo3 5s ease-in-out infinite}
+.ct9{color:#FFE5AA!important;font-size:14.5px}.ch9 h1{color:#fff!important;font-size:clamp(32px,9vw,40px)!important;margin-top:10px!important;text-shadow:0 2px 14px rgba(20,12,50,.45)}.cd9{color:#FFE5AA!important;font-size:16.5px;font-weight:600}.cl60{color:#fff!important;font-size:16px;font-weight:500}.tg9 span{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,229,170,.42);border-radius:var(--r-chip);font-size:14px}.cw9{color:#fff!important}
+.ch9 .cb9{margin-top:18px}
+/* ---------- 글 읽기 ---------- */
+.rh9 .hin{flex-direction:column!important;align-items:center;text-align:center;gap:4px!important;padding:14px 20px 106px!important}.rh9 .ti{width:92px!important;height:92px!important;filter:drop-shadow(0 12px 14px rgba(10,8,34,.5))!important;animation:flo3 5s ease-in-out infinite}.rh9 h1{font-size:clamp(25px,7.2vw,29px)!important}.cn4{display:block;color:#FFE5AA;font-size:13.5px;font-weight:600;opacity:1!important}
+.read{color:var(--t-body);line-height:1.8!important;letter-spacing:-.012em}.read p{overflow-wrap:anywhere}.read section.cd3{background:var(--b-white);border-radius:var(--r-card);box-shadow:var(--sh-1);padding:18px 20px 22px!important;margin:0 0 var(--s-gap)!important;border:0!important;scroll-margin-top:12px}.read>section[id]{scroll-margin-top:12px!important}
+.read section.cd3>h2{display:flex;align-items:center;gap:10px;font-size:19.5px!important;font-weight:700;margin:0 0 10px!important;color:var(--t-main)!important;line-height:1.4}.hx3{width:42px!important;height:42px!important;margin:-4px 0 -4px -4px}.fd4{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left}.fd4>i{margin-left:auto}
+.cr9 section.cd3 h2{margin-bottom:8px!important}.ft4{margin:0 0 14px!important}.ft4 button{min-height:44px;border-radius:14px;background:#fff;box-shadow:var(--sh-tab);font-weight:600}
+.k4{color:var(--t-main)!important;background:linear-gradient(transparent 64%,#FFE5AA 64%)!important}
+.abox,.do9,.why4,.nt3{border-radius:18px!important;padding:15px 16px!important;box-shadow:none!important}.abox{background:var(--b-lav)!important}.ol4 li{background:linear-gradient(#FFF6E3,#FFEFD3)!important;border-radius:16px}.fixb,.do4{background:linear-gradient(#FFF6E8,#FFEFE4)!important}.fixb>b,.do4>b{display:flex!important;align-items:center;gap:7px;color:#9A3720!important;font-size:15.5px}.gm3{width:34px;height:34px;object-fit:contain;margin:-8px 0 -6px -4px;flex:none}.nt3{background:var(--b-lav);margin-top:14px}.nt3>b{color:#55437F;font-size:15px}
+.kv{border:0}.gt3{display:flex;gap:13px;align-items:center;padding:15px 16px;border-radius:18px;background:linear-gradient(#F6F1FC,#EFE9FA);line-height:1.65}.gt3 img{width:70px;height:70px;object-fit:contain;flex:none;margin:-6px 0 -4px -6px}.gt3 b{color:#55437F;font-size:15px}.gt3 p{margin:0}.gt3 p+p{margin-top:8px!important}
+#up4{bottom:calc(var(--dk,74px) + 16px)!important}
+#prog,body[data-sky]:not([data-sky=""]) #prog{height:4px;background:rgba(255,255,255,.18)}#prog>*{background:linear-gradient(90deg,#F58C76,#FFE5AA)!important}
+/* 리포트 첫 화면 */
+.sum4 ol{counter-reset:q;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}.sum4 ol li{counter-increment:q;display:flex;gap:11px;line-height:1.65;margin:0;padding:0}.sum4 ol li::before{content:counter(q);position:static!important;flex:none;width:25px;height:25px;margin-top:1px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(#FFEFC9,#FFD98E);box-shadow:inset 0 1px 0 #fff;color:#6B4508;font-size:13.5px;font-weight:800}.sum4 dl{display:grid;gap:14px;margin:18px 0;padding-top:18px;border-top:1px solid var(--line)}.sum4 dl>div{display:flex;gap:12px;align-items:flex-start;margin:0}.sum4 dl .k3{width:40px;height:40px}.sum4 dt{font-size:13.5px;font-weight:600;color:#9A3720}.sum4 dd{margin:1px 0 0;font-weight:600;line-height:1.6;color:var(--t-main)}
+.gs4>h3{display:flex;align-items:center;gap:9px;font-size:20px!important;font-weight:700}.gs4>h3 .k3{width:36px;height:36px}.toc4h{font-size:20px!important}.bar{height:9px!important;border-radius:6px;background:#EFE6EE!important;overflow:hidden}.bar .f2,.f2{background:linear-gradient(90deg,#F58C76,#E9BC69)!important;border-radius:6px}
+/* 오행, 열두 달 */
+.el3{display:grid;gap:15px}.el3>div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:13px;align-items:center}.el3 .av{width:60px;height:60px}.el3 p{display:flex;justify-content:space-between;align-items:center;margin:0!important;line-height:1.4!important}.el3 p b{display:flex;align-items:center;gap:5px;font-size:17px;color:var(--t-main)}.el3 p span{font-size:14.5px;font-weight:700;color:var(--t-main)}.el3 i{display:block;height:14px;margin:6px 0 4px;border-radius:8px;background:#F1EAF0;box-shadow:inset 0 2px 3px rgba(74,56,92,.16);overflow:hidden}.el3 u{display:block;height:100%;border-radius:8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.08)}.el3 small{font-size:13.5px;color:var(--t-sub)}
+.x0 u{background:linear-gradient(90deg,#A5D9BD,#5FAE84)}.x1 u{background:linear-gradient(90deg,#FFB79F,#EC6E51)}.x2 u{background:linear-gradient(90deg,#FFDD93,#E2A23A)}.x3 u{background:linear-gradient(90deg,#DCE2EE,#9FA9C0)}.x4 u{background:linear-gradient(90deg,#8FB4EA,#3E67AE)}
+.mchart u{background:linear-gradient(#DCCBEE,#A98DD0)!important;border-radius:8px 8px 4px 4px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}.mchart .hi u{background:linear-gradient(#FF9E86,#C5432C)!important}.mchart .lo u{background:linear-gradient(#C9D3E8,#8C9BBB)!important}.mchart .now{color:#A9341F;font-weight:800}.mchart [data-mo]{cursor:pointer}.now4{outline:2px solid var(--c-gold);outline-offset:-2px}
+
+/* ---------- 오늘 ---------- */
+.tdh .hin{padding-top:14px!important;min-height:268px}.tdh .htop{max-width:none!important}.tdh .gz{margin-top:14px}.td9{right:14px!important;bottom:80px!important;width:136px!important}.td9 .chr{filter:drop-shadow(0 12px 10px rgba(80,30,40,.34));animation:flo3 5s ease-in-out infinite}.td9 small{font-size:12.5px;font-weight:700;color:#3B2140!important;opacity:1!important;background:rgba(255,248,236,.9);border-radius:10px;padding:2px 8px;display:inline-block;margin-top:0}
+.full .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px!important}.full .days button{position:relative;display:grid;justify-items:center;gap:2px!important;padding:0 0 9px!important;border-radius:15px;overflow:hidden;background:linear-gradient(#fff,#FFF7EC)!important;box-shadow:var(--sh-tab)!important;transition:transform var(--d-tap)}.full .days button:active{transform:scale(.96)}.full .days span{width:100%;padding:5px 0 4px;font-size:12px!important;font-weight:700;color:#55437F!important;background:#EBE3F7;text-align:center}.full .days button:first-child:not([aria-pressed=true]) span{background:#FFDCCB;color:#9A3720!important}.full .days b{order:2;font-size:19px!important;font-weight:800;line-height:1.35;color:var(--t-main)}.full .days i{order:3;width:9px!important;height:22px!important;border-radius:5px;background:#EDE3EC!important;display:flex!important;align-items:flex-end;overflow:hidden}.full .days u{display:block;width:100%;border-radius:5px;background:linear-gradient(#F3A48F,#DD6E54)!important}.full .days [aria-pressed=true] i{background:rgba(70,14,4,.45)!important}.full .days [aria-pressed=true] u{background:#FFE5AA!important}
+.full .days [aria-pressed=true]{background:linear-gradient(#CD4A31,#B53923)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 11px 16px -8px rgba(170,55,32,.65)!important;transform:translateY(-2px)}.full .days [aria-pressed=true] span{background:#8F2B19!important;color:#fff!important}.full .days [aria-pressed=true] b{color:#fff}
+.dtext{min-height:0!important}.lead9{font:600 18px/1.65 var(--emo)!important;letter-spacing:-.02em}.todo2{display:grid;gap:10px;margin-top:14px}.todo2>div{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:18px;background:linear-gradient(#FFF6E3,#FFEFD3)}.todo2 .no{background:linear-gradient(#F4F0FB,#ECE6F8)}.todo2 .i3{width:46px;height:46px;flex:none}.todo2 p{margin:0;line-height:1.55;font-size:16px;color:var(--t-main)}.todo2 b{display:block;font-size:13.5px;color:#8A4A10}.todo2 .no b{color:#55437F}.did2{margin-top:12px;display:grid}.did{min-height:48px!important;background:linear-gradient(#333A5C,#242942)!important}.did.on{background:#DFF1E6!important;color:#205B3E!important}
+.fld{gap:16px!important}.fld .ti{width:48px!important;height:48px!important;display:block!important}.fld .bar{height:12px!important}.fh em{font-weight:800;color:var(--t-main)}.fh{font-size:16px!important}.ft{font-size:15px!important;line-height:1.6!important}
+.lk{gap:20px 8px!important}.lk .i3,.lk i{width:62px!important;height:62px!important}.lk .sw9{border-radius:20px!important;border:4px solid #fff!important;outline:0!important;box-shadow:0 0 0 1px rgba(74,56,92,.2),inset 0 4px 6px rgba(255,255,255,.4),0 8px 12px -6px rgba(74,56,92,.45)}.lk .num{border-radius:20px!important;font:800 30px/1 var(--sans)!important;color:#7A4B06!important;background:linear-gradient(#FFF0C9,#FFD58A)!important;box-shadow:inset 0 2px 0 #fff,0 8px 12px -6px rgba(150,100,20,.5)}
+.ln2 button,.tx{min-height:44px;font-size:14.5px;font-weight:600;color:var(--t-body)}
+
+/* ---------- 궁합 ---------- */
+.match9 .hin{padding-bottom:112px!important}.match9 .pair{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)!important;gap:4px!important}.match9 .av{width:104px!important;height:104px!important;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 14px 20px -10px rgba(30,10,50,.6)}.mh{width:62px!important;height:62px!important;margin-top:-58px!important;animation:glow3 4s infinite}
+.mres .hin{padding:6px 16px 108px!important;gap:6px!important}.pair.p60{display:grid!important;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)!important;gap:0!important;max-width:400px;margin:0!important}.p60 .chr{width:min(38vw,156px)!important;height:auto!important;aspect-ratio:1;filter:drop-shadow(0 12px 10px rgba(30,10,50,.42))}.p6a,.p6b{position:relative}.p6a::before,.p6b::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(var(--e1),.62),transparent 66%)}.p60 .chr{position:relative}.g0 .p6a,.j0 .p6b{--e1:125,214,170}.g1 .p6a,.j1 .p6b{--e1:255,140,108}.g2 .p6a,.j2 .p6b{--e1:255,205,110}.g3 .p6a,.j3 .p6b{--e1:214,224,250}.g4 .p6a,.j4 .p6b{--e1:110,160,245}
+.ht3{position:relative;display:grid;place-items:center;z-index:2;width:124px;margin:0 -14px}.ht3 img{width:124px;height:124px;grid-area:1/1;filter:drop-shadow(0 10px 14px rgba(50,8,40,.5));animation:beat3 3.6s ease-in-out infinite}.ht3 b{position:relative;z-index:1;grid-area:1/1;font:800 33px/1 var(--sans);letter-spacing:-.05em;color:#fff;margin-top:-10px;padding:16px 14px;background:radial-gradient(closest-side,rgba(140,14,62,.62),rgba(150,20,70,.36) 60%,transparent);text-shadow:0 2px 5px rgba(130,15,55,.75),0 0 2px rgba(130,15,55,.9)}.ht3 small{font-size:14px;font-weight:700}@keyframes beat3{50%{scale:1.05}}
+.nm3{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:400px;gap:8px}.nm3 p{margin:0;font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.nm3 small{display:block;font-size:13px;font-weight:600;color:#FFE5AA}.mres h1{margin:10px 0 12px!important;font-size:clamp(23px,6.6vw,27px)!important}.mres .b4{max-width:360px}
+.sc5{display:grid;gap:13px}.sc5 h2{margin:0 0 2px}.sc5>div{display:grid;grid-template-columns:36px 5.4em minmax(0,1fr) 30px;gap:9px;align-items:center}.sc5 .k3{width:36px;height:36px}.sc5 span{font-size:15px;font-weight:600;white-space:nowrap;letter-spacing:-.04em}.sc5 i{height:14px;border-radius:8px;background:#F1EAF0;box-shadow:inset 0 2px 3px rgba(74,56,92,.16);overflow:hidden}.sc5 u{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#F5A9BC,#D9577C);box-shadow:inset 0 2px 0 rgba(255,255,255,.42)}.sc5 .s1 u{background:linear-gradient(90deg,#A9C4F5,#5C86D8)}.sc5 .s2 u{background:linear-gradient(90deg,#FFC2AE,#E46F56)}.sc5 .s3 u{background:linear-gradient(90deg,#FFE09B,#DD9F38)}.sc5 .s4 u{background:linear-gradient(90deg,#CDB9EC,#8468BE)}.sc5 b{text-align:right;font-size:17px;font-weight:800}
+/* 갈등 화면 */
+.vs3{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;width:100%;max-width:390px}.vs3>div{display:grid;justify-items:center}.vs3 .chr{width:min(34vw,140px);height:auto;aspect-ratio:1;filter:drop-shadow(0 12px 10px rgba(20,8,44,.5))}.vs3 .flip3{transform:rotate(4deg)}.vs3>div:last-child .chr{transform:rotate(-4deg)}.vs3 small{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}.bz3{width:104px!important;height:104px!important;margin:-14px -6px 0;filter:drop-shadow(0 8px 14px rgba(255,205,110,.5));animation:zap3 3.4s ease-in-out infinite}@keyframes zap3{0%,86%,100%{scale:1}91%{scale:1.1 1.06}95%{scale:.97}}.fight h1{margin-top:8px}.fight .hsub{font-size:15.5px;max-width:24em}
+.sp3{display:flex;gap:11px;align-items:flex-start;margin:4px 0 13px}.sp3 .av{width:58px;height:58px;flex:none}.sp3>div{position:relative;flex:1;padding:12px 15px 13px;border-radius:6px 20px 20px 20px;background:linear-gradient(#FFF3E3,#FFE9DA);line-height:1.65;box-shadow:inset 0 1px 0 #fff}.sp3 small{display:block;font-size:13px;font-weight:700;color:#9A3720}.sp3.b{flex-direction:row-reverse}.sp3.b>div{border-radius:20px 6px 20px 20px;background:linear-gradient(#F0F0FE,#E4E8FB)}.sp3.b small{color:#3E4C94}.sp3 p{margin:0!important}.sp3 p+p{margin-top:5px!important}
+.ex3{display:inline-block;margin:0 0 6px!important;padding:3px 11px;border-radius:11px;background:var(--b-lav);color:#55437F;font-size:13.5px;font-weight:600}.say p{border-radius:18px;box-shadow:inset 0 1px 0 #fff}.say .no{background:#ECEBF3!important;color:#4A4E63!important}.say .ok{background:linear-gradient(#FFF0E2,#FFE4D5)!important;color:var(--t-main)}.say .ok small{color:#9A3720!important}
+
+/* ---------- 톡 ---------- */
+.chat{background:linear-gradient(#3D3768,#6A5C9C 120px,#EDE6F9 250px,#FBF3F1)!important}.cctx{position:relative;background:none!important}.cctx span{background:rgba(255,255,255,.16)!important;color:#fff!important}.cs{background:linear-gradient(rgba(246,241,253,.97),#FFF8F1 70%)!important;border-radius:26px 26px 0 0!important;box-shadow:inset 0 2px 0 #fff}.cb{background:#FFF8F1!important}
+.cg9 .cv{width:46px!important;height:46px!important;border-radius:50%;background:radial-gradient(#fff,#DDD0F5)!important;box-shadow:0 6px 10px -5px rgba(80,60,130,.5)}.cg9 .cv .i3{width:88%!important;height:88%!important}.cg9 div>p:not(.adv){background:linear-gradient(#fff,#FBF7FF)!important;border-radius:6px 21px 21px 21px!important;box-shadow:inset 0 1.5px 0 #fff,0 8px 16px -10px rgba(80,60,130,.45)!important;color:var(--t-main)}.cu p{background:linear-gradient(#7B69AE,#5D4D90)!important;color:#fff!important;border-radius:21px 6px 21px 21px!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 8px 16px -9px rgba(60,40,110,.6)!important}
+.cq button{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px 0 9px!important;border-radius:17px!important;border:0!important;background:linear-gradient(#fff,#F8F3FF)!important;box-shadow:var(--sh-tab)!important;font-weight:600;color:var(--t-main)!important}.cf9 .inp{min-height:52px;font-size:16px}.cf9 button{background:linear-gradient(#CD4A31,#B53923)!important;box-shadow:var(--sh-btn)}
+
+/* ---------- 내 정보 ---------- */
+.mehero .hin{padding-top:10px!important}.mp3{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center}.mc3{display:block;width:132px;aspect-ratio:1}.mc3 .chr,.mc3 .gcut{position:relative;width:100%;height:auto;aspect-ratio:1;filter:drop-shadow(0 12px 10px rgba(8,8,34,.45));animation:flo3 5s ease-in-out infinite}.mp3 h1{margin:2px 0!important}.mk3{display:flex;gap:8px;margin-top:11px}.mk3 button{min-height:44px;padding:0 15px;border-radius:15px;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff;font-size:14.5px;font-weight:700}
+.fr3{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 18px 12px 14px!important;background:linear-gradient(100deg,rgba(var(--eg),.34),#fff 62%)!important}.fr3 .av{width:68px;height:68px}.fr3 small{display:block;color:var(--t-sub);font-size:13.5px;font-weight:600}.fr3 b{font:700 21px/1.4 var(--emo)}.fr3 .grow{flex:1}.fr3 svg{width:20px;height:20px;fill:none;stroke:#7A7F92;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pp3 h2{display:flex;align-items:center;gap:8px;margin:0 0 14px}.pp3 h2 .k3{width:36px;height:36px}.pp3 h2 small{font-size:14px;color:var(--t-sub);font-weight:600}.pl3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}.pl3 button{display:grid;justify-items:center;gap:6px;min-width:0}.pl3 .av{width:62px!important;height:62px!important}.pl3 b{font-size:13.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.add3{display:grid!important;place-items:center;background:var(--b-lav)!important;color:#65568D}.add3 svg{width:24px;height:24px}.pp3>.tx{margin-top:10px;width:100%}.ac3>p{display:flex;gap:12px;align-items:center;margin:0 0 14px}.ac3 .k3{width:44px;height:44px}.ac3 small{display:block;font-size:13.5px;color:var(--t-sub);overflow-wrap:anywhere}.dg3{color:#A33E24!important;background:#FFF3EF!important}
+.verl{color:var(--t-sub)}
+/* ---------- 도감, 카드, 꿈, 길일 ---------- */
+.dx{border-radius:20px!important;box-shadow:var(--sh-1)}.dx .chr{filter:drop-shadow(0 7px 5px rgba(60,40,70,.24))}.deck .hin{padding-bottom:118px!important}.back{background:linear-gradient(160deg,#5B4A8C,#2A2350)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 0 0 1px rgba(233,188,105,.7),0 12px 20px -6px rgba(10,6,34,.6)!important}
+.drs button{min-height:54px;font-weight:600;border:0}.pgrid .i3{width:48px!important;height:48px!important}.pgrid button{min-height:72px;border:0}.big9{width:92px!important;height:92px!important;display:block!important}.zbig .i3,.zbig .chr{width:min(44vw,172px)!important;height:min(44vw,172px)!important}
+.cald .top b,.cald .top small{color:#9A2F1B!important}.cald small{color:#555A6C!important}.bg3.b0{background:#B53923!important}.cald{padding:14px 12px!important}.sth .i3,.sth .gcut{width:72px!important;height:72px!important}.sth{gap:14px}
+/* ---------- 비었을 때, 준비 중 ---------- */
+.em3,.spl{display:grid;justify-items:center;text-align:center;gap:6px;padding:34px 20px;border-radius:var(--r-card)}.em3{background:radial-gradient(circle at 50% 30%,#FFF3DA,#fff 66%);box-shadow:var(--sh-1)}.em3 img,.spl img{width:138px;height:138px;object-fit:contain;animation:flo3 5s ease-in-out infinite}.em3 b{font:700 20px/1.45 var(--emo);color:var(--t-main)}.em3 p{margin:0 0 6px;color:var(--t-sub);line-height:1.6}.spl{min-height:80vh;align-content:center;color:var(--t-sub);font-weight:600}.none9{text-align:center;color:var(--t-sub)}
+dialog.sheet{border-radius:26px 26px 0 0}
+/* ---------- 움직임 ---------- */
+main>:not(.read){animation:pg3 var(--d-page) var(--ez)}@keyframes pg3{from{opacity:.35;translate:0 7px}}
+.off3 *,.off3::before,.off3::after,.mv3 .scn *,.mv3 .an9 *{animation-play-state:paused!important}.lite .art9::before,.lite .art9::after,.lite .cp9::before,.lite .ht3 img,.lite .bz3,.lite .an9 .chr{animation:none!important}
+/* ---------- 넓은 화면: 가운데 480px, 바깥은 밤하늘 ---------- */
+@media (min-width:700px){html{background:url(/img/sky/cl_night.webp) 50% 100%/max(100%,1240px) 34vh no-repeat fixed,url(/img/sky/sky.webp) 50% 0/cover no-repeat fixed,linear-gradient(#171B32,#2B2C5C 50%,#65568D 85%) fixed!important}body{max-width:480px!important;margin:0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 90px rgba(10,8,34,.7)!important}.dock,.app .dock{left:calc(50% - 240px);width:480px}.dash .art9.r{width:200px;height:200px!important}.art9{height:310px!important}.cp9{width:290px!important}.p60 .chr{width:156px!important}.vs3 .chr{width:138px}.hero9 h1,.ht{font-size:30px!important}.an9{margin-top:26px}#shareDlg{max-width:480px}}
+.cctx{overflow:hidden}@media (max-width:440px){.cctx span:nth-of-type(2){display:none}}@media (max-width:384px){.dash .gz{grid-template-columns:88px;gap:8px}.dash .gz em{justify-self:center;white-space:nowrap}}@media (max-width:345px){.cctx span:nth-of-type(1){display:none}.tri small{display:none}.menu8{gap:9px 6px!important}.menu8 button{font-size:12px}.menu8 .i3{width:38px!important;height:38px!important}.td9{width:112px!important}.an9{padding-left:112px!important}.an9 .chr{width:114px!important;height:114px!important}.sc5>div{grid-template-columns:32px 5em minmax(0,1fr) 28px;gap:7px}.dock .tabs button{font-size:11px;letter-spacing:-.07em}.mp3{grid-template-columns:108px minmax(0,1fr)}.mc3{width:108px}.vs3{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr)}.pair.p60{grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr)!important}.ht3{width:102px;margin:0 -12px}.ht3 img{width:102px;height:102px}.ht3 b{font-size:27px}}
+@media (prefers-reduced-motion:reduce){.scn *,.scn::before,.art9::before,.art9::after,.an9 .chr,.em3 img,.spl img,main>:not(.read){animation:none!important}.tabs3 button,.btn,.tabs img{transition:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -619,7 +772,7 @@ html.lock4,html.lock4 body{overflow:hidden;overscroll-behavior:none}
   <div id="prog" hidden><i></i></div>
 </header>
 
-<main id="app"><noscript><p class="wrap">자바스크립트를 켜야 사주를 계산할 수 있어요.</p></noscript></main>
+<main id="app"><div class="spl"><img src="/img/gureumi.webp" alt="" width="640" height="640"><p>구르미가 하늘을 열고 있어요</p></div><noscript><p class="wrap">자바스크립트를 켜야 사주를 계산할 수 있어요.</p></noscript></main>
 
 <footer class="wrap pt-10 pb-8 text-[14px]" style="color:var(--mute)">
   <p class="font-extrabold text-[16px] text-navy">구르미사주</p>
@@ -630,12 +783,12 @@ html.lock4,html.lock4 body{overflow:hidden;overscroll-behavior:none}
 </footer>
 <div class="dock"><p class="legal">본 서비스의 사주 풀이는 전통 명리학을 바탕으로 한 참고·오락용 콘텐츠입니다.</p>
 <nav class="tabs" aria-label="메뉴">
-  <button type="button" data-tab="saju"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.5 12 4.5l7.5 6V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19z"/></svg>홈</button>
-  <button type="button" data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3"/></svg>리포트</button>
-  <button type="button" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5"/></svg>오늘</button>
-  <button type="button" data-tab="match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>궁합</button>
-  <button type="button" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.5a4.200 4.200 0 0 1-.5-8.400 5.200 5.200 0 0 1 10-.6 4.500 4.500 0 0 1-.5 9H12l-3.500 3v-3z"/></svg>구르미 톡</button>
-  <button type="button" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.8 20c.6-3.9 3.5-6 7.2-6s6.6 2.1 7.2 6z"/></svg>내 정보</button>
+  <button type="button" data-tab="saju"><img src="/img/i3d/home.webp" alt="" width="144" height="144" draggable="false"><span>홈</span></button>
+  <button type="button" data-tab="report"><img src="/img/i3d/scroll.webp" alt="" width="144" height="144" draggable="false"><span>리포트</span></button>
+  <button type="button" data-tab="today"><img src="/img/i3d/sun.webp" alt="" width="144" height="144" draggable="false"><span>오늘</span></button>
+  <button type="button" data-tab="match"><img src="/img/i3d/hearts.webp" alt="" width="144" height="144" draggable="false"><span>궁합</span></button>
+  <button type="button" data-tab="chat"><img src="/img/i3d/d_talk.webp" alt="" width="144" height="144" draggable="false"><span>구르미 톡</span></button>
+  <button type="button" data-tab="me"><img src="/img/i3d/d_me.webp" alt="" width="144" height="144" draggable="false"><span>내 정보</span></button>
 </nav></div>
 
 <!-- 가입 모달 -->
@@ -9853,7 +10006,7 @@ async function copyText(v){
 async function copyLink(){toast(await copyText(shareURL())?"링크를 복사했어요.":"복사가 막혀 있어요. 주소창의 주소를 복사해 주세요.")}
 const loadImg=s=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=no;i.src=s});
 /* 캐릭터: 사진이면 가운데를 정사각으로 잘라 원형 클립 + 흰 테두리, 아니면 내장 일러스트 */
-const loadImg0=n=>loadImg("/img/"+n+".webp").catch(()=>null);
+const loadImg0=n=>loadImg(icn(n)).catch(()=>null);
 /* 인스타 스토리 크기(1080x1920) 카드: 태어난 시각의 하늘 위에 그림 */
 async function drawCard(pair){
   const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
@@ -10539,18 +10692,24 @@ const DREAMS={
    9. 구르미의 하늘: 시간에 따라 바뀌는 배경과 새 화면들
    ============================================================ */
 /* 작은 아이콘은 한 가지 선 그림으로 통일. 큰 그림이 필요한 곳만 im3 */
-const LI={scroll:"M7 4h9a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H9a2 2 0 0 1-2-2zM7 4a2 2 0 0 0-2 2v2h2M10.500 9h4M10.500 13h4",hearts:"M12 19s-7-4.300-7-9.500A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2C19 14.700 12 19 12 19z",heart:"M12 19s-7-4.300-7-9.500A3.800 3.800 0 0 1 12 7.500a3.800 3.800 0 0 1 7 2C19 14.700 12 19 12 19z",key:"M14.500 9.500a4 4 0 1 0-3.600 4L13 15.500h2v2h2v2h3v-3l-5.700-5.700M9.500 9h.01",calendar:"M5 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10h14M9 3v4M15 3v4",crystal:"M7 5.500 15.500 4l2.500 14-8.500 1.500zM12.300 8.500l.9 2 2.100.5-1.700 1.400.2 2.100-1.800-1.100",moon:"M19 14.500A7.500 7.500 0 1 1 10 5a6 6 0 0 0 9 9.500z",bell:"M6 16.500h12l-1.500-2V10.500a4.500 4.500 0 0 0-9 0v4zM10.500 19h3",clock:"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 7.500V12l3 2",zod:"M12 4.500v15M4.500 12h15M12 19.500a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15zM6.700 6.700l10.600 10.600M17.300 6.700 6.700 17.300",ring:"M12 20a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11zM9.500 4h5l1.500 2-4 3-4-3z",star:"m12 4.500 2.200 4.800 5.300.6-3.900 3.600 1 5.200-4.600-2.600-4.600 2.600 1-5.200-3.900-3.600 5.300-.6z",memo:"M7 4h7l4 4v12H7zM14 4v4h4M10 12h5M10 16h5",brief:"M4.500 8.500h15v10h-15zM9 8.500V6h6v2.500M4.500 13h15",home:"M5 11l7-6 7 6v8.500H5zM10 19.500V14h4v5.500",rose:"M12 12c-3 0-4.500-2-4.500-4.500V5L10 6.500 12 4.500l2 2L16.500 5v2.500C16.500 10 15 12 12 12zM12 12v8M12 17c2 0 4-1 4.500-3",plane:"M4 13l16-8-5 15-3.500-5.500zM11.500 14.500 20 5",shop:"M5 10v9.500h14V10M4 10l1.500-5h13L20 10a2.700 2.700 0 0 1-5.300 0 2.700 2.700 0 0 1-5.400 0A2.700 2.700 0 0 1 4 10zM10 19.500V15h4v4.500",hand:"M8.500 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM15.500 11a3 3 0 1 0 0-6M3.500 19c0-3 2-5 5-5s5 2 5 5M15.500 14c3 0 5 2 5 5",cap:"M3.500 9.500 12 5.500l8.500 4-8.500 4zM7 11.500V16c1.500 1.300 3 2 5 2s3.500-.7 5-2v-4.500M20.500 9.500V15",horsecar:"M4 16.500V12l2-5.500h12L20 12v4.500zM4 12h16M7 16.500v2M17 16.500v2M7.500 14.300h.01M16.500 14.300h.01",coin:"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM8.500 9.500l1.700 5.500L12 10.500l1.800 4.500 1.700-5.500",lotus:"M12 19c-4 0-7-2.500-8-6 2 0 3.500.5 4.500 1.500C8 11 9.500 7.500 12 5c2.500 2.500 4 6 3.500 9.500 1-1 2.500-1.500 4.500-1.500-1 3.500-4 6-8 6z",gift:"M5 11h14v9H5zM4 7.500h16V11H4zM12 7.500V20M12 7.500C9 7.500 7.500 6.500 7.500 5S10.500 3 12 7.500c1.500-4.500 4.500-4 4.500-2.500S15 7.500 12 7.500z",compass:"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM15 9l-1.700 4.300L9 15l1.700-4.300z",potion:"M6 5h12l-1 9a4 4 0 0 1-4 3.500h-2A4 4 0 0 1 7 14zM8 20h8M18 7.500h1.500a2 2 0 0 1 0 4H17.500",tree:"M12 20v-7M12 13c-4 0-6-2-6-5 0-2.500 2.500-4.500 6-4.500S18 5.500 18 8c0 3-2 5-6 5zM12 11l2.500-2.500",fire:"M12 20c-3.500 0-6-2.300-6-5.500 0-3.500 3-5 3.500-10.500 3 1.500 4 4 4 6 1-.5 1.500-1.500 1.500-2.500 2 2 3 4.500 3 7 0 3.200-2.500 5.500-6 5.500z",mountain:"M3.500 18.500 9.500 7l4 7 2-3 5 7.500z",gem:"M7 5h10l3.500 5L12 20 3.500 10zM3.500 10h17M9 10l3 10 3-10",drop:"M12 4c3.500 4.500 5.500 7 5.500 10a5.500 5.500 0 0 1-11 0C6.500 11 8.500 8.500 12 4z",hourglass:"M7 4h10M7 20h10M8 4c0 5 8 6 8 11v5M16 4c0 5-8 6-8 11v5"};
+const LI={};   // 3.2.0: 선 그림 대신 직접 만든 입체 아이콘(/img/i3d)을 씀
 const im=(n,c="",alt="")=>LI[n]?`<svg class="i3 li ${c}" viewBox="0 0 24 24" ${alt?`role="img" aria-label="${alt}"`:'aria-hidden="true"'}><path d="${LI[n]}"/></svg>`:im3(n,c,alt);
-const im3=(n,c="",alt="")=>`<img src="/img/${n}.webp" alt="${alt}" class="i3 ${c}" width="96" height="96" draggable="false">`;
-const SKY={};["night","dawn","day","dusk"].forEach(k=>SKY[k]=["#141926","#1E2538"]);
+/* 예전 이름을 새 그림에 이어 줌 */
+const ALI={horsecar:"backpack",lion:"crown",link:"wheel",trumpet:"bell",zod:"tiger",face:"d_me",d_home:"home",d_book:"scroll",d_sun:"sun",d_hearts:"hearts"},icn=n=>n==="gureumi"?"/img/gureumi.webp":`/img/i3d/${ALI[n]||n}.webp`;
+const im3=(n,c="",alt="")=>`<img src="${icn(n)}" alt="${alt}" class="i3 ${c}" width="144" height="144" decoding="async" draggable="false">`;
+/* 화면마다 다른 하늘: 노을(홈), 밤(리포트), 새벽(오늘), 장미(궁합), 라벤더(톡), 달빛(내 정보) */
+const SCT={dusk:"#1E1F42",night:"#141832",dawn:"#2E2D5C",rose:"#241B41",lav:"#3D3768",moon:"#151D3C"};
+const SCV={saju:"dusk",zodiac:"dusk",pick:"dusk",report:"night",ch:"night",animal:"night",friend:"night",dex:"night",card:"night",today:"dawn",cal:"dawn",match:"rose",chat:"lav",me:"moon",people:"moon",dream:"moon",info:"moon",shop:"moon"};
+const scene=()=>SCV[view]||"night";
 const skyKind=h=>h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<20?"dusk":"night",skyNow=()=>skyKind((new Date().getUTCHours()+9)%24);
 const birthSky=()=>input&&!input.noTime?skyKind(input.h):skyNow();
 const skyArt=()=>"";
-function setSky(k){const b=document.body;b.dataset.sky=k||"";const c=k?SKY[k][0]:"#F8F6F2";document.querySelector('meta[name="theme-color"]').content=c;if(N&&N.bar)N.bar(c,!!k)}
-const hero=(k,h,cls="")=>{setSky(k);return `<section class="hero9 ${k} ${cls}">${skyArt(k)}<div class="wrap hin">${h}</div></section>`};
+function setSky(k){const b=document.body,q=k?scene():"";b.dataset.sky=q;const c=q?SCT[q]:"#FFF9F1";document.querySelector('meta[name="theme-color"]').content=c;if(N&&N.bar)N.bar(c,!!q)}
+const hero=(k,h,cls="")=>{setSky(k);return `<section class="hero9 scn sc-${scene()} ${cls}"><div class="wrap hin">${h}</div></section>`};
 const page=(h,body,cls="")=>`<div class="fit full ${cls}">${h}<div class="wrap b9">${body}</div></div>`;
 /* 점수: 얇은 막대와 굵은 숫자, 필요하면 한 낱말 */
-const ring=(v,s=76,key="")=>`<span class="gz" role="img" aria-label="${v}점${key?", "+key:""}"><span class="gn"><b>${v}</b><small>점</small></span><i><u style="width:${v}%"></u></i>${key?`<em>${key}</em>`:""}</span>`;
+let rgN=0;
+const ring=(v,s=0,key="")=>{const id="rg"+(++rgN%50);return `<span class="gz" role="img" aria-label="${v}점${key?", "+key:""}"><svg viewBox="0 0 88 88" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#F58C76"/><stop offset="1" stop-color="#FFE5AA"/></linearGradient></defs><circle cx="44" cy="44" r="37" class="g0"/><circle cx="44" cy="44" r="37" class="g1" stroke="url(#${id})" stroke-dasharray="${(v*2.325).toFixed(1)} 232.5"/></svg><span class="gn"><b>${v}</b><small>점</small></span>${key?`<em>${key}</em>`:""}</span>`};
 const DAYK=["내 속도로","한 박자 쉬기","여유 있게","말은 부드럽게","기회 살피기","차근차근","무리 않기","약속 지키기","직감 믿기","배우고 채우기"];
 const zAv=s=>chrAv(charOf(s).i);
 
@@ -10558,10 +10717,12 @@ const zAv=s=>chrAv(charOf(s).i);
 function home(f){
   R=null;const d=f&&DM[f.i%10];
   app.innerHTML=page(hero(skyNow(),`${f?`<p class="hsub">${esc(f.n)}님은</p><h1>${d.nick}</h1><p class="hsub">${d.kw.join(", ")}</p>`:`<h1>2027년, 나한테는<br>어떤 해일까?</h1><p class="hsub">타고난 건 사주, 풀어 가는 건 나</p>`}<div class="art9">${gureumi("","구름 캐릭터 구르미")}</div>`,"open"),
-    `<button class="btn btn-gold up" data-go="form">${f?"나도 내 사주 보기":"내 사주 보기"}</button>
+    `<button class="btn btn-gold up" data-go="form">${f?"나도 내 사주 보기":"내 사주 보기"}${STARB}</button>
     ${anBan(null)}
-    <div class="tri"><button type="button" data-tabgo="match">${im("hearts")}깊은 궁합</button><button type="button" data-go="card">${im("crystal")}카드 뽑기</button><button type="button" data-go="dream">${im("moon")}꿈풀이</button></div><p class="lg9">본 서비스의 사주 풀이는 전통 명리학을 바탕으로 한 참고·오락용 콘텐츠입니다.</p>`)+`<div class="more9">${frBan(null)}<section class="zsec"><h2>정미년 띠별 운세</h2>${YD9}${zoBtns(-1)}</section><button type="button" class="btn btn-line" data-go="dex">60가지 캐릭터 도감 보기</button></div>`;
+    <div class="tri"><button type="button" data-tabgo="match">${im("hearts")}<b>깊은 궁합</b><small>두 사람의 온도</small></button><button type="button" data-go="card">${im("cards")}<b>카드 뽑기</b><small>오늘의 한마디</small></button><button type="button" data-go="dream">${im("moon")}<b>꿈풀이</b><small>어젯밤 그 꿈</small></button></div><p class="lg9">본 서비스의 사주 풀이는 전통 명리학을 바탕으로 한 참고·오락용 콘텐츠입니다.</p>`)+`<div class="more9">${frBan(null)}<section class="zsec"><h2>정미년 띠별 운세</h2>${YD9}${zoBtns(-1)}</section><button type="button" class="btn btn-line" data-go="dex">60가지 캐릭터 도감 보기</button></div>`;
 }
+const STARB=`<svg class="stb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.300 6.200 6.200 2.300-6.200 2.300L12 19.500l-2.300-6.200L3.500 11l6.200-2.300z" fill="currentColor"/></svg>`;
+const LITEM={"화분":"tree","나무 펜":"pencil","책":"books","밝은 조명":"bulb","향초":"candle","빨간 소품":"heart","도자기 컵":"potion","지갑":"coin","노란 메모지":"memo","시계":"clock","금속 액세서리":"ring","흰 셔츠":"shirt","물병":"drop","이어폰":"phones","남색 옷":"shirtn"};
 const zoBtns=on=>`<div class="zo12" role="group" aria-label="띠 고르기">${ANIMAL.map((a,i)=>`<button type="button" data-zo="${i}" aria-pressed="${i===on}" aria-label="${a}띠">${zoo(i)}<b>${a}</b></button>`).join("")}</div>`;
 /* 홈 아래쪽에 이어지는 이야기 */
 const anBan=q=>q?`<button type="button" class="an9 h${q.e}" data-go="animal">${decoH(q.e)}${chr(q.i,300)}<span><small>나의 사주 동물</small><b>${q.name}</b><em>${q.line}</em></span></button>`
@@ -10576,7 +10737,7 @@ function zodiacView(i){
 }
 
 /* ---------- 홈 (사주를 넣은 뒤) ---------- */
-const MENU=[["scroll","사주 리포트",'data-tabgo="report"'],["hearts","깊은 궁합",'data-tabgo="match"'],["key","운 풀어 가기",'data-ch="turn"'],["calendar","운세 달력",'data-go="cal"'],["crystal","구르미 카드",'data-go="card"'],["moon","꿈풀이",'data-go="dream"'],["zod","12띠 운세",'data-go="zodiac"'],["ring","길일 찾기",'data-go="pick"']];
+const MENU=[["scroll","사주 리포트",'data-tabgo="report"'],["hearts","깊은 궁합",'data-tabgo="match"'],["clover","운 풀어 가기",'data-ch="turn"'],["calendar","운세 달력",'data-go="cal"'],["cards","구르미 카드",'data-go="card"'],["moon","꿈풀이",'data-go="dream"'],["zod","12띠 운세",'data-go="zodiac"'],["daystar","길일 찾기",'data-go="pick"']];
 function dash(){
   const me=getMe();if(loadPerson(me))return home();
   const [y,m,d]=ymdKR(),x=dayOf(R.sj,R.an,y,m,d),D=DAY[x.sg],[t,s]=x.v>=50?D.up:D.dn,nx=CHAPTERS.find(c=>!isRead(c.id)),done=CHAPTERS.filter(c=>isRead(c.id)).length;
@@ -10629,18 +10790,18 @@ let dayTab=0;const DTABS=["한마디","분야별","시간대","행운"];
 function hourChart(h,best,bad){
   const X=i=>14+i*24.7,Y=v=>78-(v-20)/77*64,pts=h.map((q,i)=>[X(i),Y(q.v)]);
   let p=`M${pts[0]}`;for(let i=1;i<12;i++){const a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2;p+=`C${mx},${a[1]} ${mx},${b[1]} ${b}`}
-  return `<svg class="hch" viewBox="0 0 300 104" role="img" aria-label="시간대별 흐름. ${h.map(q=>HOURS[q.b]+" "+q.v).join(", ")}"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E2B3A6" stop-opacity=".75"/><stop offset="1" stop-color="#E2B3A6" stop-opacity="0"/></linearGradient></defs><path d="${p}L${pts[11][0]},86L${pts[0][0]},86Z" fill="url(#hg)"/><path d="${p}" fill="none" stroke="#20243A" stroke-width="2" stroke-linecap="round"/>
+  return `<svg class="hch" viewBox="0 0 300 104" role="img" aria-label="시간대별 흐름. ${h.map(q=>HOURS[q.b]+" "+q.v).join(", ")}"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E2B3A6" stop-opacity=".75"/><stop offset="1" stop-color="#E2B3A6" stop-opacity="0"/></linearGradient></defs><path d="${p}L${pts[11][0]},86L${pts[0][0]},86Z" fill="url(#hg)"/><path d="${p}" fill="none" stroke="#C5432C" stroke-width="2.5" stroke-linecap="round"/>
    <circle cx="${X(best.b)}" cy="${Y(best.v)}" r="5.500" fill="#E2553D" stroke="#fff" stroke-width="2"/><circle cx="${X(bad.b)}" cy="${Y(bad.v)}" r="4.500" fill="#8A90A3" stroke="#fff" stroke-width="2"/>${[[0,"자정"],[3,"6시"],[6,"정오"],[9,"18시"],[11,"22시"]].map(([i,t])=>`<text x="${X(i)}" y="100" text-anchor="${i===0?"start":i===11?"end":"middle"}" ${i===0?'dx="-10"':i===11?'dx="12"':""}>${t}</text>`).join("")}</svg>`;
 }
 function todayView(){
   const raw=getMe(),p=raw&&parseForm(raw);
-  if(!p||p.err){app.innerHTML=page(hero(skyNow(),`<h1>오늘은 어떤 날일까?</h1><p class="hsub">생년월일을 한 번만 넣어 두면<br>매일 바뀌는 흐름을 볼 수 있어요.</p><div class="art9">${gureumi()}</div>`,"open"),`<button class="btn btn-gold up" data-go="form">내 사주 넣기</button><div class="tri"><button type="button" data-go="card">${im("crystal")}오늘의 카드</button><button type="button" data-go="dream">${im("moon")}꿈풀이</button><button type="button" data-go="zodiac">${im("zod")}12띠 운세</button></div>`);return}
+  if(!p||p.err){app.innerHTML=page(hero(skyNow(),`<h1>오늘은 어떤 날일까?</h1><p class="hsub">생년월일을 한 번만 넣어 두면<br>매일 바뀌는 흐름을 볼 수 있어요.</p><div class="art9">${gureumi()}</div>`,"open"),`<button class="btn btn-gold up" data-go="form">내 사주 넣기</button><div class="tri"><button type="button" data-go="card">${im("cards")}<b>오늘의 카드</b></button><button type="button" data-go="dream">${im("moon")}<b>꿈풀이</b></button><button type="button" data-go="zodiac">${im("zod")}<b>12띠 운세</b></button></div>`);return}
   const sj=getSaju(p.inp),an=analyze(sj),days=Array.from({length:7},(_,i)=>dayFlow(sj,an,i)),x=days[dayPick]||days[0],D=DAY[x.sg],[t,s]=x.v>=50?D.up:D.dn;R0sj=sj;
   const mg=Object.fromEntries(Object.entries(MG[x.sg]).map(([k,q])=>[k,q.replace(/달(이에요|이 좋아요)/g,"날$1")]));
-  const body=[()=>`<p class="lead9">${s}${x.rel?" "+DAY_REL[x.rel]:""}</p>${x.v<50?`<p class="ft9"><b>이렇게 풀어요</b>${DNFIX[x.sg]}</p>`:""}<div class="todo"><div><b>${dayPick?"":"오늘 "}해 볼 일</b><p>${D.act}</p><b>조심할 일</b><p>${AVOID9[x.sg]}</p></div>${dayPick?"":didBtn()}</div><p class="msub9">${STEM_K[x.g.s]}${BRANCH_K[x.g.b]}일(${STEM[x.g.s]}${BRANCH[x.g.b]}), 나에게는 ${GOD[x.sg]}이 들어오는 날<br>내가 풀어 간 날 <b data-dn>${doneN()}</b>일</p>`,
-   ()=>{const f=fields(x,p.inp.sex),tip=(k,t)=>f[k]<50?t.split(". ")[0].replace(/\.?$/,".")+` <b>${FTIP[k]}</b>`:t;return `<div class="fld">${[["rose","사랑",f.love,tip("love",mg.love)],["coin","돈",f.money,tip("money",mg.money)],["brief","일",f.work,tip("work",mg.work)],["lotus","몸",f.body,tip("body",BODYT[f.body>=66?2:f.body>=50?1:0])]].map(([i,n,v,tx])=>`<div>${im(i,"ti")}<div><p class="fh"><b>${n}</b><span class="bar"><span class="f2" style="width:${v}%"></span></span><em>${v}</em></p><p class="ft">${tx}</p></div></div>`).join("")}</div>`},
+  const body=[()=>`<p class="lead9">${s}${x.rel?" "+DAY_REL[x.rel]:""}</p>${x.v<50?`<p class="ft9"><b>이렇게 풀어요</b>${DNFIX[x.sg]}</p>`:""}<div class="todo2"><div>${im("sun")}<p><b>${dayPick?"":"오늘 "}해 볼 일</b>${D.act}</p></div><div class="no">${im("muscle")}<p><b>조심할 일</b>${AVOID9[x.sg]}</p></div></div>${dayPick?"":`<div class="did2">${didBtn()}</div>`}<p class="msub9">${STEM_K[x.g.s]}${BRANCH_K[x.g.b]}일(${STEM[x.g.s]}${BRANCH[x.g.b]}), 나에게는 ${GOD[x.sg]}이 들어오는 날<br>내가 풀어 간 날 <b data-dn>${doneN()}</b>일</p>`,
+   ()=>{const f=fields(x,p.inp.sex),tip=(k,t)=>f[k]<50?t.split(". ")[0].replace(/\.?$/,".")+` <b>${FTIP[k]}</b>`:t;return `<div class="fld">${[["heart","사랑",f.love,tip("love",mg.love)],["coin","돈",f.money,tip("money",mg.money)],["brief","일",f.work,tip("work",mg.work)],["heal","몸",f.body,tip("body",BODYT[f.body>=66?2:f.body>=50?1:0])]].map(([i,n,v,tx])=>`<div>${im(i,"ti")}<div><p class="fh"><b>${n}</b><span class="bar"><span class="f2" style="width:${v}%"></span></span><em>${v}</em></p><p class="ft">${tx}</p></div></div>`).join("")}</div>`},
    ()=>{const h=hourFlow(sj,an,x),w=h.slice(3,11).sort((a,b)=>b.v-a.v),a=w[0],z=w[w.length-1];return `${hourChart(h,a,z)}<div class="hr2"><p><i style="background:#E2553D"></i><b>${HOURS[a.b]}</b>가장 편한 시간이에요. ${HG[a.g]}에 쓰세요.</p><p><i style="background:#8A90A3"></i><b>${HOURS[z.b]}</b>속도를 늦추세요. 중요한 답은 이 시간을 피하세요.</p></div>`},
-   ()=>{const L=lucky(sj,an,x);return `<div class="lk"><div><i class="sw9" style="background:${L.c[1]}"></i><span>색</span><b>${L.c[0]}</b></div><div><i class="num">${L.n}</i><span>숫자</span><b>${L.n}</b></div><div>${im("compass")}<span>방향</span><b>${L.d}</b></div><div>${im("potion")}<span>음식</span><b>${L.f}</b></div><div>${im("gift")}<span>물건</span><b>${L.i}</b></div><div>${im(["tree","fire","mountain","gem","drop"][L.e])}<span>기운</span><b>${EL[L.e]}</b></div></div><p class="msub9">내 사주에 보태면 좋은 ${EL[L.e]} 기운에서 골랐어요.</p>`}][dayTab]();
+   ()=>{const L=lucky(sj,an,x);return `<div class="lk"><div><i class="sw9" style="background:${L.c[1]}"></i><span>색</span><b>${L.c[0]}</b></div><div><i class="num">${L.n}</i><span>숫자</span><b>${L.n}</b></div><div>${im("compass")}<span>방향</span><b>${L.d}</b></div><div>${im("potion")}<span>음식</span><b>${L.f}</b></div><div>${im(LITEM[L.i]||"gift")}<span>물건</span><b>${L.i}</b></div><div>${im(["tree","fire","mountain","gem","drop"][L.e])}<span>기운</span><b>${EL[L.e]}</b></div></div><p class="msub9">내 사주에 보태면 좋은 ${EL[L.e]} 기운에서 골랐어요.</p>`}][dayTab]();
   app.innerHTML=page(hero(skyNow(),`<div class="htop"><div><p class="hsub">${x.m}월 ${x.d}일 ${WEEK[x.w]}요일, ${esc(raw.name)}님</p><h1 id="dayT">${t}</h1></div></div><div class="td9">${chr(idx60(x.g.s,x.g.b),260)}<small>${char60(idx60(x.g.s,x.g.b)).name}의 날</small></div>${ring(x.v,0,DAYK[x.sg])}`,"slim tdh"),
     `<div class="days" role="group" aria-label="날짜 고르기">${days.map((q,i)=>`<button type="button" data-day="${i}" aria-pressed="${i===dayPick}" aria-label="${q.m}월 ${q.d}일 ${q.v}점"><span>${i?WEEK[q.w]:"오늘"}</span><i><u style="height:${q.v}%"></u></i><b>${q.d}</b></button>`).join("")}</div>
     <div class="gseg" role="tablist" aria-label="오늘 내용">${DTABS.map((n,i)=>`<button type="button" role="tab" data-dt="${i}" aria-selected="${dayTab===i}">${n}</button>`).join("")}</div>
@@ -10650,7 +10811,7 @@ function todayView(){
 }
 
 /* ---------- 운세 달력 ---------- */
-const PUR={all:["전체","star"],deal:["계약","memo"],job:["면접","brief"],move:["이사","home"],love:["고백","rose"],trip:["여행","plane"],open:["개업","shop"]};
+const PUR={all:["전체","stars"],deal:["계약","memo"],job:["면접","brief"],move:["이사","home"],love:["고백","rose"],trip:["여행","backpack"],open:["개업","shop"]};
 const cal={y:0,m:0,d:0,p:"all"};
 const isSon=(y,m,d)=>{try{const c=new KoreanLunarCalendar();c.setSolarDate(y,m,d);const l=c.getLunarCalendar().day%10;return l===9||l===0}catch(e){return false}};
 function purScore(x,p,sj,sex){
@@ -10674,7 +10835,7 @@ function calView(){
   const sj=getSaju(p.inp),an=analyze(sj),{y,m}=cal,n=daysIn(y,m),l=Array.from({length:n},(_,i)=>{const x=dayOf(sj,an,y,m,i+1);return {...x,s:Math.round(purScore(x,cal.p,sj,p.inp.sex)),old:Date.UTC(y,m-1,i+1)<Date.UTC(Y,M-1,D)}});
   const live=l.filter(x=>!x.old),top=[...live].sort((a,b)=>b.s-a.s||a.d-b.d).filter(x=>x.v>=50&&x.s>=60).slice(0,cal.p==="all"?5:3),off=(y-Y)*12+m-M,sc=x=>Math.max(0,Math.min(100,cal.p==="all"?x.v:x.s));
   app.innerHTML=page(hero(skyNow(),`<div class="calh"><button type="button" data-cal="-1" aria-label="이전 달" ${off<=0?"disabled":""}>${I('<path d="m14.500 6-6 6 6 6"/>')}</button><h1>${y}년 ${m}월</h1><button type="button" data-cal="1" aria-label="다음 달" ${off>=12?"disabled":""}>${I(ICO.next)}</button></div>`,"tiny"),
-    `<div class="purs" role="group" aria-label="무엇을 할 날인가요?">${Object.entries(PUR).map(([k,[t]])=>`<button type="button" data-pur="${k}" aria-pressed="${cal.p===k}">${t}</button>`).join("")}</div>
+    `<div class="purs" role="group" aria-label="무엇을 할 날인가요?">${Object.entries(PUR).map(([k,[t,i]])=>`<button type="button" data-pur="${k}" aria-pressed="${cal.p===k}">${im(i)}${t}</button>`).join("")}</div>
     <section class="card cald c20"><div class="cg hd" aria-hidden="true">${[...WEEK].map(w=>`<span>${w}</span>`).join("")}</div><div class="cg">${"<span></span>".repeat(l[0].w)}${l.map(x=>{const now=y===Y&&m===M&&x.d===D,t=top.includes(x);return `<button type="button" data-cd="${x.d}" class="${x.old?"old ":""}${t?"top ":""}${now?"now":""}" ${now?'aria-current="date"':""} aria-label="${m}월 ${x.d}일${now?" 오늘":""} ${sc(x)}점${t?" 추천":""}"><b>${x.d}</b><i class="${calG(sc(x))}"></i><small>${sc(x)}</small></button>`}).join("")}</div></section>
     <p class="cleg"><span><i class="g"></i>좋은 날</span><span><i class="m"></i>보통</span><span><i class="l"></i>쉬어 갈 날</span></p>
     <p class="cnt">${top.length?`${cal.p==="all"?"좋은 날":PUR[cal.p][0]+" 추천일"} ${[...top].sort((a,b)=>a.d-b.d).map(x=>x.d+"일").join(", ")}`:`이달 남은 날에는 ${cal.p==="all"?"크게 좋은 날":PUR[cal.p][0]+"에 딱 맞는 날"}이 없어요. 다음 달도 살펴보세요.`}<br>날짜를 누르면 할 일과 피할 일이 나와요.</p>`);
@@ -10716,7 +10877,7 @@ function dreamView(w){
 function matchView(){
   const l=matchPeople(),at=k=>l.find(p=>p.id===matchState[k]),av=p=>{const q=p&&parseForm(p),s=q&&!q.err?getSaju(q.inp):null;return s?zAv(s):`<span class="av add">${I(ICO.plus)}</span>`};
   const pick=(k,lab)=>`<div class="mp">${av(at(k))}<select class="inp" id="m${k}" aria-label="${lab}">${matchState[k]?"":'<option value="">선택</option>'}${l.map(p=>`<option value="${esc(p.id)}" ${p.id===matchState[k]?"selected":""}>${esc(p.name)}${p.me?" (나)":""}</option>`).join("")}</select></div>`;
-  app.innerHTML=page(hero(skyNow(),`<h1>우리는 잘 맞을까?</h1><p class="hsub">왜 부딪히는지, 어떻게 풀지까지 ${MCH.length}가지로 봐요.</p>${l.length?`<div class="pair">${pick("a","첫 번째 사람")}${im("heart","mh")}${pick("b","두 번째 사람")}</div>`:`<div class="art9">${gureumi()}</div>`}`,"match9"),
+  app.innerHTML=page(hero(skyNow(),`<h1>우리는 잘 맞을까?</h1><p class="hsub">왜 부딪히는지, 어떻게 풀지까지 ${MCH.length}가지로 봐요.</p>${l.length?`<div class="pair">${pick("a","첫 번째 사람")}<img src="/img/i3d/hearts.webp" alt="" class="mh" width="144" height="144">${pick("b","두 번째 사람")}</div>`:`<div class="art9">${gureumi()}</div>`}`,"match9"),
     `<button class="btn btn-line sm" data-act="add">${l.length?"다른 사람 추가":"사람 추가"}</button>
     <div role="group" aria-label="어떤 사이인가요?"><p class="lab">어떤 사이인가요?</p>${radio("mrel",Object.entries({love:"연인",friend:"친구",family:"가족",work:"동료"}),matchState.rel,"seg")}</div>
     <div class="card lst pre">${["who","talk","vow"].map(k=>{const q=mOf(k);return `<div class="rowb">${im(q.ic,"ti")}<span class="grow"><b>${mT(q)}</b><small>${{who:"같은 사이에서 두 사람이 느끼는 차이",talk:"피할 말과 바꿔 할 말",vow:"점수보다 중요한, 오늘부터 할 일"}[k]}</small></span></div>`}).join("")}</div>
@@ -12244,7 +12405,7 @@ addEventListener("resize",()=>requestAnimationFrame(paintDeco));
 /* ---------- 사주 동물 카드 (결과 맨 위, 도감 상세) ---------- */
 const TAGS=(q,n=3)=>`<p class="tg9">${q.kw.slice(0,n).map(k=>`<span>#${k}</span>`).join("")}</p>`;
 const WAIT9=["구르미가 당신의 사주를 살펴보고 있어요","다섯 가지 기운을 모으고 있어요","당신과 닮은 사주 동물을 찾고 있어요","행운의 메시지를 준비하고 있어요"];
-const heroChr=(q,top,btn)=>`<section class="ch9 h${q.e}">${decoH(q.e)}<div class="wrap"><p class="ct9">${top}</p><div class="cp9"><p class="cw9" aria-hidden="true">${WAIT9[(q.i+new Date().getSeconds())%4]}</p>${chr(q.i,640,"big")}</div><h1>${q.name}</h1><p class="cd9">${q.day}일주 <span lang="zh-Hant">${q.hanja}</span></p>${TAGS(q)}<p class="cl60">${q.line}</p>${btn||""}</div></section>`;
+const heroChr=(q,top,btn)=>`<section class="ch9 scn sc-${scene()} h${q.e}"><div class="wrap"><p class="ct9">${top}</p><div class="cp9"><p class="cw9" aria-hidden="true">${WAIT9[(q.i+new Date().getSeconds())%4]}</p>${chr(q.i,640,"big")}</div><h1>${q.name}</h1><p class="cd9">${q.day}일주 <span lang="zh-Hant">${q.hanja}</span></p>${TAGS(q)}<p class="cl60">${q.line}</p>${btn||""}</div></section>`;
 const SHB=q=>`<div class="cb9"><button type="button" class="b4 kM" data-share="animal" data-h="1350">${si("share")}<span>내 카드 공유하기</span></button><div class="tw4"><button type="button" class="b4 kW" data-share="animal" data-h="1920">${siI}<span>인스타 스토리</span></button><button type="button" class="b4 kW" data-tabgo="match">${si("heart")}<span>친구와 궁합</span></button></div></div>`;
 const secs9=l=>l.map(([t,h])=>`<section><h2>${t}</h2>${h}</section>`).join("");
 const kv9=l=>`<dl class="kv">${l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
@@ -12266,7 +12427,7 @@ function animalView(id){
 const FTONE=["새로 시작하는 이야기를 먼저 꺼내 줘요.","마음을 표현하는 이야기를 먼저 꺼내 줘요.","쉬고 지키는 이야기를 먼저 꺼내 줘요.","정리하고 끝내는 이야기를 먼저 꺼내 줘요.","생각하고 흘려보내는 이야기를 먼저 꺼내 줘요."];
 function friendView(){
   const q=ensureR()?charOf(R.sj):null,f=q&&q.fr;
-  setSky(skyNow());app.innerHTML=(q?`<section class="ch9 h${q.e}">${decoH(q.e)}<div class="wrap"><p class="ct9">나의 오행 친구</p><div class="fbig">${frAv(q.e,"xxl")}</div><h1>${f.n}</h1><p class="cd9">${STEM_K[q.s]}${EL[q.e]} 일간의 안내자, ${EL[q.e]}(${EL_H[q.e]})</p><p class="cl60">${f.a}, ${f.p}. ${f.m}.</p><div class="cb9"><button type="button" class="b4 kM" data-share="friend">${si("share")}<span>친구 카드 공유하기</span></button></div></div></section>`
+  setSky(skyNow());app.innerHTML=(q?`<section class="ch9 scn sc-night h${q.e}"><div class="wrap"><p class="ct9">나의 오행 친구</p><div class="fbig">${frAv(q.e,"xxl")}</div><h1>${f.n}</h1><p class="cd9">${STEM_K[q.s]}${EL[q.e]} 일간의 안내자, ${EL[q.e]}(${EL_H[q.e]})</p><p class="cl60">${f.a}, ${f.p}. ${f.m}.</p><div class="cb9"><button type="button" class="b4 kM" data-share="friend">${si("share")}<span>친구 카드 공유하기</span></button></div></div></section>`
    :`${hero(skyNow(),`<h1>나와 가장 닮은<br>오행 친구는 누구일까요?</h1><div class="grp9"><img src="/img/friends.webp" alt="구르미와 오행 친구들" width="1465" height="1012"></div>`,"open an0")}`)
    +`<article class="wrap read cr9">${q?`<section class="rl9"><h2>둘은 역할이 달라요</h2><div><span>${chrAv(q.i,"xl",300)}<b>${q.name}</b><small>사주 동물, 나 자신</small></span><span>${frAv(q.e,"xl")}<b>${f.n}</b><small>오행 친구, 안내자</small></span></div><p>${f.n}${josa(f.n,"은","는")} ${FTONE[q.e]} “${f.say}”</p></section>`:'<div class="cb9"><button type="button" class="btn btn-gold" data-go="form">나의 오행 친구 만나기</button></div>'}
    <section><h2>구르미와 다섯 친구</h2><div class="fl9">${FRIEND.map((g,e)=>`<div class="${q&&q.e===e?"me":""}">${frAv(e,"lg")}<span><b>${g.n} <em class="w w${e+1}">${EL[e]}</em></b><small>${g.a}. ${g.m}.<br>담당: ${g.d}</small></span></div>`).join("")}</div><p class="msub">담당 이야기는 구르미프렌즈 세계관이에요. 사주 계산과 운세 점수에는 쓰지 않아요.</p></section>
@@ -12963,6 +13124,147 @@ turn:({S,Q,L,K})=>[["30일을 넷으로 나누면",UL([["1주: 준비물을 눈�
   const c1=chOf("luck"),b1=c1.b;c1.b=()=>b1().map(([t,h])=>{if(t!=="인생 전체 흐름")return [t,h];const w=daewoon(input,R.sj),d=document.createElement("div");d.innerHTML=h;const sn={};[...d.querySelectorAll(".mrow")].forEach((e,i)=>{const x=w.list[i];if(!x)return;const q=document.createElement("p");q.textContent=`${sn[x.sg]?"":DE5[x.sg]+" "}${sn[AG5(x.age)]?"":AG5(x.age)}`;sn[x.sg]=sn[AG5(x.age)]=1;if(!q.textContent.trim())return;e.querySelector("div").append(q)});return [t,d.innerHTML]});
   const c2=chOf("months"),b2=c2.b;c2.b=()=>b2().map(([t,h])=>{const m=/^(\d+)월$/.exec(t);return m?[t,h+`<p>${M5[m[1]-1]}</p><p class="q12">이달의 질문. ${Q12[m[1]-1]}</p>`]:[t,h]});
 }
+/* ============================================================
+   24. 3.2.0 화면 다듬기: 입체 아이콘 탭, 주제 카드, 갈등 화면, 내 정보
+   글과 계산은 그대로 두고, 이미 나온 결과를 보기 좋게 묶기만 함
+   ============================================================ */
+/* 주제별 아이콘 */
+Object.assign(CIMG,{chart:"scroll",elem:"orb5",self:"crystal",study:"books",mind:"mask",fit:"cap",job:"brief",biz:"shop",earn:"chartbars",money:"coin",deal:"memo",love:"letter",again:"bolt",wed:"ring",people:"hand",ally:"angel",body:"heal",move:"backpack",luck:"wheel",year:"sunrise",months:"calendar",turn:"flag",five:"mountain",mail:"pencil",qna:"bulb",manual:"key",hours:"clock",ask:"talk",fork:"compass",tale:"palette",d30:"daystar"});
+{const m={chr:"tiger",pic:"palette",who:"mask",pull:"hearts",fill:"gift",show:"rose",trans:"talk",like:"scroll",stage:"hourglass",why:"bolt",talk:"hand",wed:"ring",cold:"candle",knot:"wheel",life:"home",cash:"coin",out:"brief",play:"plane",y27:"calendar",five:"mountain",vow:"flag",qa:"bulb",cards:"cards",plays:"film",role:"scale",sync:"stars"};MCH.forEach(q=>{if(m[q.id])q.ic=m[q.id]})}
+/* 탭 이름마다 아이콘 */
+const TABI={"우리":"hearts","마음":"key","갈등":"bolt","생활":"home","앞날":"sunrise","같이":"cards","한마디":"sun","분야별":"star","시간대":"clock","행운":"clover","오늘":"sun","연애":"heart","일과 돈":"coin","동물":"tiger","사람":"hand","자연":"tree","물건":"gift","상황":"film","나":"crystal","일·돈":"coin","사랑·사람":"hearts","생활·시기":"calendar","더 보기":"gift","좋은 날 찾기":"daystar","정해 둔 날 보기":"calendar","추천하는 날":"daystar","피하면 좋은 날":"muscle","찜":"heart",
+ "계약":"memo","이사":"home","시험":"cap","데이트":"rose","개업":"shop","결혼":"ring","상견례":"hand","여행":"backpack","새 차":"key","전체":"orb5","목 푸른":"tree","화 붉은":"fire","토 황금":"mountain","금 하얀":"gem","수 검은":"drop","모든 동물":"tiger"};
+/* 글 제목에 맞는 아이콘. 앞의 것부터 봄 */
+const TI=[[/다툼|갈등|부딪|싸움|화났|고장|어긋날|걸린 끈/,"bolt"],[/결혼|동거|장기 관계/,"ring"],[/편지|봄에서|답장 쓰기/,"pencil"],[/속마음|비밀|못 한 말|숨은/,"key"],[/수입|지출|저축|소비|돈|값을|생활비|보상|연봉|재물/,"coin"],[/사업|창업|부업|홍보|손님|동업|운영/,"shop"],[/사랑|애정|끌리|설레|연애|스킨십|고백|재회|인연|첫 만남/,"heart"],[/대화|문장|말하|말 |말$|말이|말은|설명서|자기소개|답장|연락|질문|묻|통해요|이야기 꺼/,"talk"],[/업무|직장|회사|상사|이직|직업|적성|일터|일할|일하|일에서|첫 석 달과/,"brief"],[/공부|배우|배울|학습|시험|기억|집중|재능|슬럼프|피드백/,"books"],[/회복|쉬|피곤|몸|에너지|충전|습관|잠들|퇴근|무거운 날|보살/,"heal"],[/가족|집과|집안|동네|머무르|돌봄/,"home"],[/귀인|도움|도와|도와주는/,"angel"],[/친구|사람|관계|모임|협업|함께|역할|서로|둘/,"hand"],[/이사|이동|떠나|새 자리|여행|변화/,"backpack"],[/아침|낮|저녁|밤과|하루|시간마다/,"clock"],[/대운|10년|년 [가-힣]{3}년|5년|나이 든/,"wheel"],[/^\d+월|달마다|달과|계절|여름|가을|겨울|날짜|때$|때는|시기|상반기/,"calendar"],[/오행|기운|균형/,"orb5"],[/글자|원국|사주표|이 표/,"scroll"],[/선택|갈림길|기준|고르|결정/,"compass"],[/계획|실천|한 가지|약속|목표|우선순위|30일|순서|단계|해 볼|규칙/,"flag"],[/강점|무기|힘이 되는|힘으로|도구|제품/,"crown"],[/주의|조심|약점|피해|하지 않|하지 말|걸려|오해|신호|후회|구멍|실수|점검|지키|선$|확인/,"muscle"],[/감정|마음|느낌|느끼/,"mask"],[/행운|기회|좋은 달/,"clover"],[/조언|방법|법$|이렇게|풀|채우|궁금/,"bulb"],[/성격|한마디|나$|나는|한눈/,"crystal"]];
+const ticon=(t,f)=>{for(const [r,i] of TI)if(r.test(t))return i;return f||"star"};
+const ic3=(n,c="")=>`<img src="${icn(n)}" alt="" class="k3 ${c}" width="144" height="144" decoding="async" draggable="false">`;
+
+/* ---------- 가로 탭: 아이콘, 가운데로 옮기기, 양끝 흐림 ---------- */
+const TABS=".gseg:not(#shareDlg .gseg),.toc,.purs,.pchips,.gn4";
+function edge3(n){const m=n.scrollWidth-n.clientWidth;n.classList.toggle("fr",m>4&&n.scrollLeft<m-4);n.classList.toggle("fl",m>4&&n.scrollLeft>4)}
+function mid3(n,sm){const b=n.querySelector("[aria-selected=true],[aria-pressed=true],[aria-current=true]");if(b)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:sm&&!calm()?"smooth":"instant"})}
+const keep3={};
+function tabs3(){
+  app.querySelectorAll(TABS).forEach(n=>{
+    if(n.dataset.k3)return;n.dataset.k3=1;n.classList.add("tabs3");const key=(n.getAttribute("aria-label")||n.className)+view+(chId||"");
+    n.querySelectorAll("button").forEach(b=>{if(b.querySelector("img"))return;const t=b.textContent.trim(),i=n.classList.contains("toc")?ticon(t,view==="ch"?CIMG[chId]:"star"):TABI[t];b.innerHTML=(i?ic3(i):"")+`<span>${b.innerHTML}</span>`});
+    if(keep3[key]!=null)n.scrollLeft=keep3[key];mid3(n,keep3[key]!=null);edge3(n);
+    n.addEventListener("scroll",()=>{edge3(n);keep3[key]=n.scrollLeft},{passive:true});
+    if(n._t){}const s=n.querySelector("[aria-selected=true]");if(s&&keep3[key+"s"]!=null&&keep3[key+"s"]!==s.textContent&&!calm())s.animate([{transform:"scale(.95)"},{transform:"scale(1)"}],{duration:190,easing:"cubic-bezier(.2,.8,.3,1)"});if(s)keep3[key+"s"]=s.textContent;
+  });
+}
+addEventListener("resize",()=>app.querySelectorAll(".tabs3").forEach(edge3));
+
+/* ---------- 읽는 화면: 주제마다 카드 한 장, 제목 앞 아이콘, 구르미의 조언 ---------- */
+function read3(){
+  const rd=app.querySelector(".read");if(!rd||rd.dataset.k3)return;rd.dataset.k3=1;
+  const f=view==="ch"?CIMG[chId]:view==="match"?(mOf((chId||"").slice(2))||{}).ic:view==="animal"?"tiger":"star";
+  rd.querySelectorAll(":scope>section").forEach(s=>{
+    if(s.matches(".card,.fr9,.gm9"))return;s.classList.add("cd3");const h=s.querySelector(":scope>h2");if(!h)return;
+    const b=h.querySelector("button")||h,t=b.textContent.trim();b.insertAdjacentHTML("afterbegin",ic3(ticon(t,f),"hx3"));
+  });
+  rd.querySelectorAll(".fixb>b,.do4>b").forEach(b=>{b.insertAdjacentHTML("afterbegin",'<img src="/img/gureumi.webp" alt="" class="gm3" width="96" height="96" decoding="async">')});
+  /* 열두 달 막대를 누르면 그달 풀이로 */
+  rd.querySelectorAll(".mchart").forEach(c=>{const ms=view==="ch"&&chId==="months";[...c.children].forEach((d,i)=>{if(NOWM()===i+1)d.classList.add("now");if(ms){d.dataset.mo=i+1;d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label",i+1+"월 풀이 보기")}});if(ms){c.removeAttribute("role");c.insertAdjacentHTML("afterend",'<p class="msub">막대를 누르면 그달 풀이로 가요.</p>')}});
+  if(view==="ch"&&chId==="elem")elem3(rd);
+  if(view==="match"&&chId==="c:why")fight3(rd);
+}
+app.addEventListener("click",e=>{const d=e.target.closest("[data-mo]");if(d)goMonth(d)});
+app.addEventListener("keydown",e=>{const d=e.target.closest&&e.target.closest("[data-mo]");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();goMonth(d)}});
+function goMonth(d){const s=[...app.querySelectorAll(".read>section[id]")].find(x=>new RegExp("^"+d.dataset.mo+"월").test(x.querySelector("h2").textContent.trim()));if(s){const f=s.querySelector("[data-fold]");if(f&&f.getAttribute("aria-expanded")!=="true")f.click();s.scrollIntoView({behavior:calm()?"instant":"smooth"})}}
+/* 오행 균형: 계산된 비율과 개수를 그대로, 오행 친구와 함께 */
+function elem3(rd){
+  const s=[...rd.querySelectorAll(":scope>section")].find(x=>/^오행 균형/.test(x.querySelector("h2").textContent.trim())),g=s&&s.querySelector(".bd4>.grid");if(!g)return;
+  const L=["뻗어 나가고 시작하는 힘","드러내고 표현하는 힘","지키고 이어 주는 힘","가르고 마무리하는 힘","생각하고 쉬게 하는 힘"],R3=[...g.children].map(r=>{const w=(/width:\s*([\d.]+)%/.exec(r.innerHTML)||[])[1],t=(r.lastElementChild||r).textContent.trim();return {w,t}});
+  if(R3.length!==5||R3.some(r=>r.w==null))return;
+  g.outerHTML=`<div class="el3">${R3.map((r,e)=>`<div class="x${e}">${frAv(e,"el")}<div><p><b>${ic3(["tree","fire","mountain","gem","drop"][e])}${EL[e]}</b><span>${r.t}</span></p><i><u style="width:${r.w}%"></u></i><small>${L[e]}</small></div></div>`).join("")}</div>`;
+}
+
+/* ---------- 우리는 왜 부딪힐까: 이미 있는 풀이(대화법, 멀어질 때)를 한 흐름으로 ---------- */
+const say3=(c,h,cls,lab)=>`<div class="sp3 ${cls}">${chrAv(charOf(c).i,"",160)}<div><small>${lab}</small>${h}</div></div>`;
+function fight3(rd){
+  const d=mData();if(!d)return;const {c,n,m}=d,hero=app.querySelector(".rh9"),T=mOf("talk").b(c,n,m),C=mOf("cold").b(c,n,m),W=mOf("why").b(c,n,m),box=h=>{const x=document.createElement("div");x.innerHTML=h;return x},ps=(h,k)=>[...box(h).querySelectorAll(":scope>p")].slice(...k).map(p=>p.outerHTML).join(""),q1=(h,k)=>{const e=box(h).querySelector(k);return e?e.innerHTML.replace(/<small>.*?<\/small>/,""):""};
+  const find=(l,r)=>(l.find(x=>r.test(x[0]))||[])[1]||"",tA=T[0][1],tB=T[1][1],cold=find(C,/서운함/),cp=[...box(cold).querySelectorAll("p")].map(p=>p.textContent),un=(t,w)=>(t||"").replace(w+"님은 이래요. ","");
+  if(hero)hero.innerHTML=`<div class="wrap hin"><div class="vs3"><div>${chr(charOf(c.a).i,300,"flip3")}<small>${n}님</small></div>${ic3("bolt","bz3")}<div>${chr(charOf(c.b).i,300)}<small>${m}님</small></div></div><h1>우리는 왜 부딪힐까?</h1><p class="hsub">${box(W[0][1]).querySelector("p").textContent.split(". ")[0].replace(/\.?$/,".")}</p></div>`;
+  hero.classList.add("fight");
+  const last=find(W,/똑같은 싸움/),fix=box(last).querySelector(".fixb"),body=box(last);if(fix)body.querySelector(".fixb").remove();
+  const saju=[...box(W[1][1]).querySelectorAll(":scope>p")],end=saju.length>1&&/나쁜 인연/.test(saju[saju.length-1].textContent)?saju.pop():null;
+  const L=[["갈등이 시작되는 이유","bolt",W[0][1]+(saju.length?`<div class="nt3"><b>사주로 보면</b>${saju.map(p=>p.outerHTML).join("")}</div>`:"")],
+   [`${n}님이 서운해지는 순간`,"heart",say3(c.a,`<p>${un(cp[0],n)}</p>`,"a",n+"님")+W[2][1]],
+   [`${m}님이 답답해지는 순간`,"mask",say3(c.b,`<p>${un(cp[1],m)}</p>`,"b",m+"님")+W[3][1]],
+   ["화가 났을 때 서로 다른 모습","talk",say3(c.a,ps(tA,[0,2]),"a",n+"님은 이래요")+say3(c.b,ps(tB,[0,2]),"b",m+"님은 이래요")+ps(T[2][1],[0,1])],
+   ["되풀이되는 다툼의 모양","wheel",body.innerHTML],
+   ["이렇게 말해 보세요","flag",`<p class="ex3">실제로 나눈 대화가 아니라 예시예요.</p><p class="msub"><b>${n}님이 화났을 때 ${m}님은</b></p><div class="say">${q1(tA,".say")?box(tA).querySelector(".say").innerHTML:""}</div><p class="msub"><b>${m}님이 화났을 때 ${n}님은</b></p><div class="say">${box(tB).querySelector(".say").innerHTML}</div>${fix?fix.outerHTML:""}`],
+   ["구르미의 관계 조언","bulb",`<div class="gt3"><img src="/img/gureumi.webp" alt="" width="640" height="640"><div>${end?end.outerHTML:""}${cp[2]?`<p>${cp[2]}</p>`:""}</div></div>`]];
+  const nav=rd.querySelector(".toc"),old=[...rd.querySelectorAll(":scope>section[id]")];
+  if(!nav||old.length<5)return;
+  nav.innerHTML=L.map(([t,i],k)=>`<button type="button" data-sec="${k}">${ic3(i)}<span>${t}</span></button>`).join("");
+  old[0].insertAdjacentHTML("beforebegin",L.map(([t,i,h],k)=>`<section id="s${k}" class="cd3 fx${k}"><h2>${ic3(i,"hx3")}${t}</h2>${h}</section>`).join(""));old.forEach(x=>x.remove());
+  rd.querySelectorAll(".fixb>b").forEach(b=>{if(!b.querySelector("img"))b.insertAdjacentHTML("afterbegin",'<img src="/img/gureumi.webp" alt="" class="gm3" width="96" height="96" decoding="async">')});
+}
+/* 궁합 글에서도 지금 읽는 항목을 표시 */
+addEventListener("scroll",()=>{if(view==="match"&&chId&&chId!=="r"&&!spyT)spyT=requestAnimationFrame(spy4)},{passive:true});
+
+/* ---------- 궁합 결과: 두 캐릭터와 가운데 하트 ---------- */
+matchResult=function(){
+  const d=mData();if(!d){view="match";chId=null;setBar("궁합");return matchView()}
+  const {c,n,m}=d;if(chId!=="r")return matchChapter(c,n,m,mOf(chId.slice(2))||MCH[0]);
+  const rd=mDone(),love=c.kind==="love",ok=mCan(mOf("wed")),sp=!CONFIG.IS_FREE_BETA&&!ok&&spareMatch(),A=charOf(c.a),B=charOf(c.b),HI=["hearts","talk","home","coin","ring"];
+  app.innerHTML=page(hero(skyNow(),`<div class="pair p60 g${A.e} j${B.e}" id="mOut"><div class="p6a">${chr(A.i,300)}</div><span class="ht3" role="img" aria-label="궁합 ${c.v}점"><img src="/img/i3d/heartbig.webp" alt="" width="420" height="420"><b>${c.v}<small>점</small></b></span><div class="p6b">${chr(B.i,300)}</div></div><div class="nm3"><p>${n}님<small>${A.name}</small></p><p>${m}님<small>${B.name}</small></p></div><h1>${relLine(c)}</h1><button type="button" class="b4 kM" data-share="pair">${si("share")}<span>궁합 카드 공유하기</span></button>`,"mres"),
+   `<section class="card sc5"><h2>다섯 가지 점수</h2>${SNK(c.kind).map((t,i)=>`<div class="s${i}">${ic3(HI[i])}<span>${t}</span><i><u style="width:${c.s[i]}%"></u></i><b>${c.s[i]}</b></div>`).join("")}</section>
+    <div class="gseg" role="tablist" aria-label="궁합 내용">${MG2.map(g=>`<button type="button" role="tab" data-mg="${g}" aria-selected="${g===mgrp}">${g}</button>`).join("")}</div>
+    <div class="card lst four">${MCH.filter(q=>MG2[q.g]===mgrp).map(q=>{const ok=mCan(q);return `<button type="button" class="rowb" data-mc="${q.id}">${im(q.ic,"ti")}<span class="grow"><b>${mT(q)}</b><small>${q.s(c,n,m)}</small></span><em>${!ok?I(ICO.lock):rd.includes(q.id)?`<span class="ck">${I(ICO.check)}</span>`:I(ICO.next)}</em></button>`}).join("")}</div>
+    ${sp?'<button class="btn btn-gold sm nx9" data-usepair>패키지 궁합 1건 쓰기</button>':`<button class="btn btn-navy sm nx9" data-mc="wed">${love?"그 사람과 결혼·재회 가능성 심층 풀이":"그 사람과 오래갈 가능성 심층 풀이"}</button>`}`);
+};
+
+/* ---------- 리포트 첫 화면 요약: 세 문장, 올해, 이번 달, 조심할 점, 구르미의 조언 ---------- */
+sum4=function(){
+  const [y,m]=ymdKR(),g=yearMonthPillar(WALL(y,m,15,0)).m,sg=godOf(R.sj.dm,g.s),q=charOf(R.sj),r=(i,t,h)=>`<div>${ic3(i)}<div><dt>${t}</dt><dd>${h}</dd></div></div>`;
+  return `<section class="card sum4"><h2>나를 설명하는 세 문장</h2><ol>${[ME3[R.sj.dm],ME3T[R.an.top],ME3L[bestEl()]].map(t=>`<li>${t}</li>`).join("")}</ol><dl>${r("sunrise","올해 기억할 한 가지",`${y<2027?"다가오는 2027년은 ":""}${R.best.m}월에 움직이고, ${R.worst.m}월에는 속도를 줄이세요.`)}${r("calendar",`이번 달(${m}월) 해볼 일`,TODO[sg][0][0])}${r("muscle","주의하면 좋은 점",[].concat(q.care)[0])}</dl><div class="gt3"><img src="/img/gureumi.webp" alt="" width="640" height="640"><div><b>구르미의 조언</b><p>${q.say}</p></div></div></section>`;
+};
+{const o=hub;hub=function(){o();app.querySelectorAll(".no4").forEach(x=>{const b=x.closest("[data-ch]");x.outerHTML=ic3(CIMG[b.dataset.ch],"ti")});
+  const h=app.querySelectorAll(".gs4>h3"),I3=["crystal","coin","hearts","calendar","gift"];h.forEach((x,i)=>x.insertAdjacentHTML("afterbegin",ic3(I3[i])))}}
+
+/* ---------- 내 정보: 프로필이 먼저 ---------- */
+meView=function(){
+  const l=people().sort((a,b)=>(b.me===true)-(a.me===true)),n=l.length,pv={kakao:"카카오",apple:"Apple",email:"이메일"},b=bell(),me=getMe(),q=me&&pChar(me);
+  const acct=member?`${pv[member.provider]||"이메일"} 가입${member.email?" · "+esc(member.email):""}`:"";
+  app.innerHTML=page(hero("night",q?`<div class="mp3 h${q.e}"><button type="button" class="mc3" data-go="animal" aria-label="${q.name} 자세히 보기">${chr(q.i,300)}</button><div><p class="hsub">${esc(member?member.nickname:me.name)}님</p><h1>${q.name}</h1><p class="hsub">${q.day}일주(${q.hanja}), ${EL[q.e]} 기운</p><p class="mk3">${["animal","dex"].map((k,i)=>`<button type="button" ${i?'data-go="dex"':'data-share="animal"'}>${i?"도감":"카드 공유"}</button>`).join("")}</p></div></div>`
+     :`<div class="mp3"><div class="mc3">${gureumi()}</div><div><h1>${member?esc(member.nickname)+"님":"반가워요"}</h1><p class="hsub">사주를 넣으면 나의 사주 동물이 여기에 나와요.</p></div></div>`,"mehero"),
+   `${q?`<button type="button" class="card fr3 h${q.e}" data-go="friend">${frAv(q.e,"lg")}<span class="grow"><small>나의 오행 친구, ${EL[q.e]}</small><b>${q.fr.n}</b></span><i>${I(ICO.next)}</i></button>`:`<button class="btn btn-gold" data-go="form">내 사주 넣기</button>`}
+    ${member?"":`<section class="card"><h2 class="h2">${CONFIG.IS_FREE_BETA?`가입하면 ${CHAPTERS.length}개 주제가 모두 열려요`:"내 사주와 이용권"}</h2>${CONFIG.IS_FREE_BETA?'<button class="btn btn-gold mt-3" data-act="join">0원으로 가입하기</button>':""}</section>`}
+    <section class="card pp3"><h2>${ic3("hand")}저장한 사람${n?` <small>${n}명</small>`:""}</h2>${n?`<div class="pl3">${l.slice(0,8).map(p=>`<button type="button" data-open="${esc(p.id)}">${pAv(p)}<b>${esc(p.name)}</b></button>`).join("")}<button type="button" data-act="${l.some(p=>p.me)?"add":"addme"}"><span class="av add3">${I(ICO.plus)}</span><b>추가</b></button></div><button type="button" class="tx" data-go="people">전체 보기와 삭제</button>`:`<p class="sub">아직 등록된 사람이 없어요.<br>소중한 사람의 사주를 추가해 보세요.</p><button type="button" class="btn btn-line sm" data-act="${q?"add":"addme"}">${q?"사람 추가":"내 사주 넣기"}</button>`}</section>
+    <div class="card lst set3">${N?`<button type="button" class="rowb" data-act="bell" role="switch" aria-checked="${b.on}">${im("bell","ti")}<span class="grow"><b>아침 운세 알림</b><small>${b.on?"매일 "+b.t:"꺼져 있어요"}</small></span><span class="sw"></span></button>${b.on?`<label class="rowb" for="bellT"><span class="grow"><b>알림 시간</b></span><input type="time" id="bellT" value="${esc(b.t)}"></label>`:""}`:""}
+      ${CONFIG.IS_FREE_BETA?"":row("gift","이용권",orders().length?`산 상품 ${orders().length}개`:"리포트와 구름 보기",`data-go="shop"`)}${row("memo","공식 채널과 안내","유튜브, 인스타그램, 처리방침",'data-go="info"')}</div>
+    ${member?`<section class="card ac3"><p>${ic3("d_me")}<span><b>${esc(member.nickname)}님</b><small>${acct}</small></span></p><div class="two"><button class="btn btn-line sm" data-logout>로그아웃</button><button class="btn btn-line sm dg3" data-act="leave">회원 탈퇴</button></div></section>`:""}${verH()}`,"me3");
+};
+
+/* ---------- 비어 있거나 잘 안 될 때: 구르미가 안내 ---------- */
+const empty3=(t,s,b="")=>`<div class="em3"><img src="/img/gureumi.webp" alt="" width="640" height="640"><b>${t}</b><p>${s}</p>${b}</div>`;
+{const o=peopleView;peopleView=function(){o();if(!people().length){const c=app.querySelector(".card.lst");if(c)c.outerHTML=empty3("아직 등록된 사람이 없어요","소중한 사람의 사주를 추가해 보세요.")}}}
+addEventListener("offline",()=>toast("잠시 연결이 끊겼어요. 저장된 풀이는 그대로 볼 수 있어요."));addEventListener("online",()=>toast("다시 연결됐어요."));
+/* 화면을 그리다 문제가 생기면 흰 화면 대신 안내와 다시 시도 */
+{const o=show;show=function(v,id,how){try{return o(v,id,how)}catch(e){console.error(e);document.body.classList.remove("introv");setBar("구르미사주");app.innerHTML=`<div class="wrap fit">${empty3("화면을 불러오지 못했어요","잠시 뒤에 다시 눌러 주세요. 저장한 사주는 그대로 있어요.",'<div class="two"><button type="button" class="btn btn-gold sm" data-again>다시 보기</button><button type="button" class="btn btn-line sm" data-tabgo="saju">홈으로</button></div>')}</div>`}}}
+app.addEventListener("click",e=>{if(e.target.closest("[data-again]"))show(view,chId,"push")});
+
+/* ---------- 톡: 질문마다 작은 아이콘 ---------- */
+const CQI=t=>/돈|재물|수입/.test(t)?"coin":/속마음|사람|연애|재회|결혼|사랑/.test(t)?"heart":/이직|창업|일|직장/.test(t)?"brief":/조심/.test(t)?"muscle":/달|날|언제/.test(t)?"calendar":"bulb";
+function chat3(){app.querySelectorAll(".cq button").forEach(b=>{if(!b.querySelector("img"))b.insertAdjacentHTML("afterbegin",ic3(CQI(b.textContent)))})}
+
+/* ---------- 그려진 화면을 한 번에 다듬기 ---------- */
+function polish(){tabs3();read3();if(view==="match"&&chId&&chId!=="r"&&!app.querySelector(".toc [aria-current]"))requestAnimationFrame(spy4);if(view==="chat")chat3()}
+/* 글 화면은 읽던 곳을 찾기 전에 먼저 다듬어야 위치가 어긋나지 않음 */
+{const a=chapter,b=matchChapter;chapter=function(){a.apply(this,arguments);polish()};matchChapter=function(){b.apply(this,arguments);polish()}}
+new MutationObserver(polish).observe(app,{childList:true,subtree:true});
+/* 화면에 맞추려고 글자와 그림을 줄이던 방식은 그만두고, 길면 자연스럽게 스크롤 */
+tighten=function(){document.body.classList.remove("t1","t2","t3")};
+/* 본문 아래 여백은 하단 메뉴의 실제 높이로 정함 */
+{const d=$(".dock"),f=()=>{document.documentElement.style.setProperty("--dk",dockH()+"px")};if(window.ResizeObserver)new ResizeObserver(f).observe(d);f()}
+/* 화면 밖 움직임은 멈춤, 느린 휴대폰에서는 장식 움직임부터 끔 */
+if(window.IntersectionObserver){const io=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle("off3",!e.isIntersecting)));const s=new WeakSet();new MutationObserver(()=>app.querySelectorAll(".scn,.gf9,.an9").forEach(e=>{if(!s.has(e)){s.add(e);io.observe(e)}})).observe(app,{childList:true})}
+if((navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)<=2)document.documentElement.classList.add("lite");
+{let t=0;addEventListener("scroll",()=>{document.documentElement.classList.add("mv3");clearTimeout(t);t=setTimeout(()=>document.documentElement.classList.remove("mv3"),160)},{passive:true})}
+
 
 /* ============================================================
    19. 자동 업데이트
