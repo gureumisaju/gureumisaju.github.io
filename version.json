@@ -1,5 +1,5 @@
 {
-"version": "3.2.0",
+"version": "3.2.1",
 "files": {
 "/app-icon-180.png": "ff746d788b2466e8a31adafd70611e86d8d94246",
 "/app-icon-192.png": "4f8c0ce1d8550eab023ac8fd52f2fb1f5e5a199a",
@@ -81,6 +81,16 @@
 "/img/i3d/tree.webp": "26cd0c54d6ebdecaaccb0b24851f9f1f3edf892a",
 "/img/i3d/wand.webp": "51f4a05ea7fa935cf6e74c293d54b2bf282fb6e9",
 "/img/i3d/wheel.webp": "88332e5f20bc977a6dfec51b56f599347f9651c7",
+"/img/scene/01-home.webp": "d73a14da1657602aba07dc9f029e597e611a78b8",
+"/img/scene/02-today.webp": "1d81ea2dc4ee2ee85cddcecba6649849c00be02e",
+"/img/scene/03-match.webp": "7c6ede7feb674a29442ff99a01f1f2000f7a389f",
+"/img/scene/04-dream.webp": "4408f56ce66211e1e8aa70bc9e028f0955bf693a",
+"/img/scene/05-podium.webp": "6484450bac45e9ad03c9f2000ff9da7f844e6655",
+"/img/scene/06-elements.webp": "613707f2989db237ea4285e13a46147247330765",
+"/img/scene/07-atlas.webp": "d9047f5271b5b05ea7bb3ffbde8ad7d215e1988a",
+"/img/scene/08-talk.webp": "b26b15e1dc692f7acac0d8e20246e8cea2080132",
+"/img/scene/09-back.webp": "9be3fa9fdd2143a0df4d2d515cce0829193bda46",
+"/img/scene/10-stage.webp": "ce2806cfd81151471999cb9032e8319324cebab0",
 "/img/share/link.jpg": "046f2ada6f79c080cd421081a7295eb0892db644",
 "/img/sky/cl_c1.webp": "b9bdeaab95c9420ed6cff8bcafeaf679c7b29ad4",
 "/img/sky/cl_c2.webp": "696ede08dd9dc760e30d64c73fbd11c46e16cabe",
